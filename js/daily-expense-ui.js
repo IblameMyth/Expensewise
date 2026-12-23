@@ -9,6 +9,13 @@ function showDailyExpenseMessage(message, isError) {
   messageElement.style.color = isError ? '#fca5a5' : 'var(--muted)';
 }
 
+function showCategoryMessage(message, isError) {
+  const messageElement = document.getElementById('categoryMessage');
+  if (!messageElement) return;
+  messageElement.textContent = message;
+  messageElement.style.color = isError ? '#fca5a5' : 'var(--muted)';
+}
+
 async function refreshExpenseCategories() {
   const categorySelect = document.getElementById('expenseCategory');
   const categories = await window.DailyExpenseService.getCategories();
@@ -168,9 +175,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         await window.DailyExpenseService.addCategory(input.value);
         input.value = '';
         await refreshExpenseCategories();
-        showDailyExpenseMessage('Category added.', false);
+        showCategoryMessage('Category added.', false);
       } catch (error) {
-        showDailyExpenseMessage(error.message || 'Unable to add this category.', true);
+        if (error.message === 'That category already exists.') {
+          try {
+            await refreshExpenseCategories();
+          } catch (refreshError) {
+            console.error('Unable to refresh categories after a duplicate:', refreshError);
+            showCategoryMessage('This category already exists, but the category list could not be refreshed.', true);
+            return;
+          }
+        }
+        showCategoryMessage(error.message || 'Unable to add this category.', true);
       }
     });
   }
@@ -183,9 +199,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       try {
         await window.DailyExpenseService.removeCategory(button.dataset.categoryId);
         await refreshExpenseCategories();
-        showDailyExpenseMessage('Category removed. Previously saved expenses remain in history.', false);
+        showCategoryMessage('Category removed. Previously saved expenses remain in history.', false);
       } catch (error) {
-        showDailyExpenseMessage(error.message || 'Unable to remove this category.', true);
+        showCategoryMessage(error.message || 'Unable to remove this category.', true);
       }
     });
   }
