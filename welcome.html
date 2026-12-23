@@ -509,6 +509,7 @@
 
         .welcome-shell {
             width: min(100%, 1080px);
+            min-width: 0;
             margin: 0 auto;
         }
 
@@ -577,6 +578,10 @@
             border-radius: 28px;
             background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.84));
             box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
+        }
+
+        .welcome-hero > * {
+            min-width: 0;
         }
 
         .welcome-eyebrow {
@@ -683,8 +688,9 @@
         }
 
         #rememberMeCheckboxWelcome {
-            width: 17px;
+            width: 17px !important;
             height: 17px;
+            flex: 0 0 17px;
             margin: 0;
             accent-color: #3b82f6;
         }
@@ -714,6 +720,16 @@
             font-size: 0.9rem;
             font-weight: 650;
             cursor: pointer;
+        }
+
+        .welcome-auth-button[hidden] {
+            display: none !important;
+        }
+
+        .welcome-dashboard-button {
+            background: linear-gradient(110deg, #3b82f6, #10b981);
+            color: #fff;
+            text-decoration: none;
         }
 
         #signInBtn {
@@ -858,6 +874,12 @@
             color: #334155 !important;
         }
 
+        [data-theme="light"] .welcome-button:not(.welcome-button-primary) {
+            border-color: #cbd5e1;
+            background: #fff;
+            color: #334155 !important;
+        }
+
         [data-theme="light"] #authStatus {
             border-color: #e2e8f0;
             background: #f8fafc;
@@ -899,7 +921,19 @@
             }
 
             .welcome-nav {
+                flex-wrap: wrap;
+                min-width: 0;
                 padding-bottom: 18px;
+            }
+
+            .welcome-brand {
+                flex: 1 1 150px;
+                min-width: 0;
+            }
+
+            .welcome-nav-actions {
+                flex: 0 0 auto;
+                gap: 8px;
             }
 
             .welcome-nav-link {
@@ -907,13 +941,29 @@
                 font-size: 0.82rem;
             }
 
+            .welcome-theme-toggle {
+                width: 42px !important;
+                min-width: 42px;
+                flex: 0 0 42px;
+            }
+
             .welcome-hero {
                 padding: 28px 22px;
                 border-radius: 22px;
             }
 
+            .welcome-hero-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .welcome-button {
+                width: 100%;
+            }
+
             .welcome-hero h1 {
                 font-size: clamp(2.3rem, 13vw, 3.2rem);
+                overflow-wrap: anywhere;
             }
 
             .welcome-feature-grid {
@@ -961,7 +1011,10 @@
                     Record daily spending, organize it with categories you choose, and review your month
                     without the clutter of preset budgets.
                 </p>
-                
+                <div class="welcome-hero-actions">
+                    <a href="ExpenseWise%20Main.html" class="welcome-button welcome-button-primary">Go to Dashboard</a>
+                    <a href="about.html" class="welcome-button">Learn about ExpenseWise</a>
+                </div>
             </div>
 
             <aside class="welcome-auth-panel" aria-labelledby="welcome-auth-heading">
@@ -981,6 +1034,9 @@
                     <button id="signInBtn" type="button" onclick="handleSignInWelcome()" class="welcome-auth-button" hidden>
                         Continue with Google
                     </button>
+                    <a id="dashboardBtn" href="ExpenseWise%20Main.html" class="welcome-auth-button welcome-dashboard-button" hidden>
+                        Go to Dashboard
+                    </a>
                     <button id="signOutBtn" type="button" onclick="handleSignOut()" class="welcome-auth-button" hidden>
                         Sign out
                     </button>
@@ -993,7 +1049,28 @@
                 <p>Made for everyday use</p>
                 <h2 id="welcome-features-heading">A clear view of your spending.</h2>
             </div>
-            
+            <div class="welcome-feature-grid">
+                <article class="welcome-feature-card">
+                    <span class="welcome-feature-icon" aria-hidden="true">＋</span>
+                    <h3>Log expenses quickly</h3>
+                    <p>Record an amount, date, and category in a few simple steps.</p>
+                </article>
+                <article class="welcome-feature-card">
+                    <span class="welcome-feature-icon" aria-hidden="true">▦</span>
+                    <h3>Choose your categories</h3>
+                    <p>Create categories that reflect the way you actually spend.</p>
+                </article>
+                <article class="welcome-feature-card">
+                    <span class="welcome-feature-icon" aria-hidden="true">↗</span>
+                    <h3>Review each month</h3>
+                    <p>See your monthly total, category breakdown, and previous-month total.</p>
+                </article>
+                <article class="welcome-feature-card">
+                    <span class="welcome-feature-icon" aria-hidden="true">◐</span>
+                    <h3>Your choice of theme</h3>
+                    <p>Switch between light and dark appearance to suit your preference.</p>
+                </article>
+            </div>
         </section>
 
         <footer class="welcome-footer">
@@ -1051,6 +1128,7 @@
         function updateAuthUI() {
             const authStatus = document.getElementById('authStatus');
             const signInButton = document.getElementById('signInBtn');
+            const dashboardButton = document.getElementById('dashboardBtn');
             const signOutButton = document.getElementById('signOutBtn');
             const rememberMeSection = document.getElementById('rememberMeSection');
             const user = window.firebaseAuth ? window.firebaseAuth.currentUser : null;
@@ -1058,6 +1136,7 @@
             if (user) {
                 authStatus.textContent = `Signed in as ${user.email || user.displayName || 'your Google account'}.`;
                 signInButton.hidden = true;
+                dashboardButton.hidden = false;
                 signOutButton.hidden = false;
                 rememberMeSection.hidden = true;
                 return;
@@ -1065,6 +1144,7 @@
 
             authStatus.textContent = 'You are browsing as a guest. Sign in to sync your account data.';
             signInButton.hidden = false;
+            dashboardButton.hidden = true;
             signOutButton.hidden = true;
             rememberMeSection.hidden = false;
 

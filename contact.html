@@ -324,7 +324,22 @@
 
         .contact-shell {
             width: min(100%, 1080px);
+            min-width: 0;
             margin: 0 auto;
+        }
+
+        .contact-shell > main {
+            width: 100%;
+            max-width: none;
+            min-height: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            backdrop-filter: none;
+            transform: none;
         }
 
         .contact-nav,
@@ -386,6 +401,10 @@
             border-radius: 28px;
             background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.84));
             box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
+        }
+
+        .contact-hero > * {
+            min-width: 0;
         }
 
         .contact-eyebrow {
@@ -584,13 +603,58 @@
             outline-offset: 3px;
         }
 
-        @media (max-width: 680px) {
+        @media (max-width: 560px) {
             body.contact-page {
                 padding: 14px;
             }
 
+            .contact-nav {
+                flex-wrap: wrap;
+                min-width: 0;
+                padding-bottom: 18px;
+            }
+
+            .contact-brand {
+                flex: 1 1 150px;
+                min-width: 0;
+            }
+
+            .contact-nav-actions {
+                flex: 0 0 auto;
+                gap: 8px;
+            }
+
+            .contact-nav-link {
+                padding: 0 11px;
+                font-size: 0.82rem;
+            }
+
+            .contact-theme-toggle {
+                width: 42px !important;
+                min-width: 42px;
+                flex: 0 0 42px;
+            }
+
+            .contact-hero {
+                padding: 28px 22px;
+                border-radius: 22px;
+            }
+
             .contact-method-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .contact-method-card {
+                min-height: 0;
+                min-width: 0;
+            }
+
+            .contact-content-section {
+                margin-top: 40px;
+            }
+
+            .contact-support-note {
+                padding: 20px;
             }
 
             .contact-footer {
@@ -634,7 +698,6 @@
                         <div>
                             <h3>Email support</h3>
                             <p>Send a message about a bug, question, or feature request.</p>
-                            <p>mithileshladdha12345@gmail.com</p>
                         </div>
                     </a>
                     <a class="contact-method-card" href="https://github.com/IblameMyth" target="_blank" rel="noopener noreferrer">

@@ -1819,6 +1819,8 @@ main > div,
   background: rgba(2, 6, 23, 0.42);
   color: var(--text);
   outline: none;
+  box-shadow: none;
+  text-shadow: none;
 }
 
 #dailyExpenseForm select option {
@@ -2038,6 +2040,8 @@ main > div,
   border-color: #cbd5e1;
   background: #f8fafc;
   color: #0f172a;
+  box-shadow: none;
+  text-shadow: none;
 }
 
 [data-theme="light"] #dailyExpenseForm select option {
@@ -2070,7 +2074,18 @@ main > div,
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
+  body.expense-dashboard {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body.expense-dashboard header,
+  body.expense-dashboard #main-content {
+    width: 100%;
+    min-width: 0;
+  }
+
   .daily-budget-pane,
   #categoryManager,
   #clearMonthSection {
@@ -2101,10 +2116,12 @@ main > div,
 body.expense-dashboard {
   min-height: 100vh;
   padding: clamp(14px, 3vw, 32px);
-  background:
-    radial-gradient(ellipse at 10% 0%, rgba(59, 130, 246, 0.18), transparent 38%),
-    radial-gradient(ellipse at 90% 15%, rgba(16, 185, 129, 0.12), transparent 34%),
-    #0b1120 !important;
+  background: #0b1120 !important;
+}
+
+html.expense-dashboard-document {
+  min-height: 100%;
+  background: #0b1120 !important;
 }
 
 body.expense-dashboard header {
@@ -2357,10 +2374,11 @@ body.expense-dashboard footer a {
 }
 
 [data-theme="light"] body.expense-dashboard {
-  background:
-    radial-gradient(ellipse at 10% 0%, rgba(59, 130, 246, 0.12), transparent 38%),
-    radial-gradient(ellipse at 90% 15%, rgba(16, 185, 129, 0.1), transparent 34%),
-    #f8fafc !important;
+  background: #f4f6fb !important;
+}
+
+html[data-theme="light"].expense-dashboard-document {
+  background: #f4f6fb !important;
 }
 
 [data-theme="light"] body.expense-dashboard header,

@@ -246,7 +246,22 @@
 
         .about-shell {
             width: min(100%, 1080px);
+            min-width: 0;
             margin: 0 auto;
+        }
+
+        .about-shell > main {
+            width: 100%;
+            max-width: none;
+            min-height: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            backdrop-filter: none;
+            transform: none;
         }
 
         .about-nav {
@@ -314,6 +329,10 @@
             border-radius: 28px;
             background: linear-gradient(135deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.78));
             box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
+        }
+
+        .about-hero > * {
+            min-width: 0;
         }
 
         .about-eyebrow {
@@ -646,7 +665,19 @@
             }
 
             .about-nav {
+                flex-wrap: wrap;
+                min-width: 0;
                 padding-bottom: 18px;
+            }
+
+            .about-brand {
+                flex: 1 1 150px;
+                min-width: 0;
+            }
+
+            .about-nav-actions {
+                flex: 0 0 auto;
+                gap: 8px;
             }
 
             .about-nav-link {
@@ -654,13 +685,30 @@
                 font-size: 0.82rem;
             }
 
+            .about-theme-toggle {
+                width: 42px !important;
+                min-width: 42px;
+                flex: 0 0 42px;
+            }
+
             .about-hero {
                 padding: 28px 22px;
                 border-radius: 22px;
             }
 
+            .about-hero-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .about-primary-link,
+            .about-secondary-link {
+                width: 100%;
+            }
+
             .about-hero h1 {
                 font-size: clamp(2.3rem, 13vw, 3.2rem);
+                overflow-wrap: anywhere;
             }
 
             .about-feature-grid {
