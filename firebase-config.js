@@ -36,9 +36,22 @@ try {
 
 // Current user state
 let currentUser = null;
+let authInitializationPromise = null;
+
+function isGuestModeSelected() {
+  return window.expenseWiseGuestMode === true ||
+    (window.sessionStorage && window.sessionStorage.getItem('expenseWiseGuestMode') === 'true');
+}
 
 // Google Sign-In with account selection and Remember Me support
 async function signInWithGoogle(forceAccountSelection = false) {
+  window.expenseWiseGuestMode = false;
+  try {
+    window.sessionStorage.removeItem('expenseWiseGuestMode');
+  } catch (error) {
+    console.error('Unable to clear guest mode before sign-in:', error);
+  }
+
   // Check Remember Me preference before signing in
   const rememberMe = localStorage.getItem('rememberMe') !== 'false'; // Default to true
   const persistence = rememberMe 
@@ -200,6 +213,10 @@ function updateUIForUser(user) {
       `;
     }
     if (mainContent) mainContent.style.display = 'block';
+  } else if (isGuestModeSelected()) {
+    authContainer.style.display = 'none';
+    if (userInfoDropdown) userInfoDropdown.innerHTML = '';
+    if (mainContent) mainContent.style.display = 'block';
   } else {
     authContainer.style.display = 'flex';
     if (userInfoDropdown) userInfoDropdown.innerHTML = '';
@@ -246,50 +263,54 @@ function showRecentAccounts() {
 
 // Listen for auth state changes
 function initFirebaseAuth() {
-  return new Promise((resolve) => {
-    let resolved = false;
-    const finish = (user) => {
-      if (!resolved) {
-        resolved = true;
-        resolve(user);
-      }
-    };
-
-    // Handle redirect-based sign-in results (after signInWithRedirect)
-    auth.getRedirectResult()
-      .then((result) => {
-        if (result && result.user) {
-          currentUser = result.user;
-          console.log('✓ Redirect sign-in complete for:', result.user.email);
-          saveAccountToHistory(result.user);
-          updateUIForUser(result.user);
-          finish(result.user);
+  if (!authInitializationPromise) {
+    authInitializationPromise = new Promise((resolve) => {
+      let resolved = false;
+      const finish = (user) => {
+        if (!resolved) {
+          resolved = true;
+          resolve(user);
         }
-      })
-      .catch((error) => {
-        console.error('Redirect sign-in error:', error);
-      });
+      };
 
-    auth.onAuthStateChanged((user) => {
-      currentUser = user;
-      
-      // Clear cache when user changes
-      if (window.clearUserCache) {
-        window.clearUserCache();
-      }
-      
-      if (user) {
-        console.log('✓ User authenticated:', user.email);
-        console.log('✓ User ID:', user.uid);
-        updateUIForUser(user);
-        finish(user);
-      } else {
-        console.log('⚠ No user signed in');
-        updateUIForUser(null);
-        finish(null);
-      }
+      // Handle redirect-based sign-in results (after signInWithRedirect)
+      auth.getRedirectResult()
+        .then((result) => {
+          if (result && result.user) {
+            currentUser = result.user;
+            console.log('✓ Redirect sign-in complete for:', result.user.email);
+            saveAccountToHistory(result.user);
+            updateUIForUser(result.user);
+            finish(result.user);
+          }
+        })
+        .catch((error) => {
+          console.error('Redirect sign-in error:', error);
+        });
+
+      auth.onAuthStateChanged((user) => {
+        currentUser = user;
+
+        // Clear cache when user changes
+        if (window.clearUserCache) {
+          window.clearUserCache();
+        }
+
+        if (user) {
+          console.log('✓ User authenticated:', user.email);
+          console.log('✓ User ID:', user.uid);
+          updateUIForUser(user);
+          finish(user);
+        } else {
+          console.log('⚠ No user signed in');
+          updateUIForUser(null);
+          finish(null);
+        }
+      });
     });
-  });
+  }
+
+  return authInitializationPromise.then(() => currentUser);
 }
 
 // Get current user ID

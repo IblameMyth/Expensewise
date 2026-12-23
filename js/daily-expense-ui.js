@@ -9,16 +9,38 @@ function showDailyExpenseMessage(message, isError) {
   messageElement.style.color = isError ? '#fca5a5' : 'var(--muted)';
 }
 
-function showCategoryMessage(message, isError) {
-  const messageElement = document.getElementById('categoryMessage');
+function showCategoryMessage(message, isError, elementId = 'categoryMessage') {
+  const messageElement = document.getElementById(elementId);
   if (!messageElement) return;
   messageElement.textContent = message;
   messageElement.style.color = isError ? '#fca5a5' : 'var(--muted)';
 }
 
-async function refreshExpenseCategories() {
+function getDailyExpenseErrorMessage(error, fallback) {
+  if (error && typeof error.code === 'string' && error.code.endsWith('permission-denied')) {
+    return 'Firebase denied access. Please sign in again or ask the app owner to publish the Firestore rules.';
+  }
+  return error && error.message ? error.message : fallback;
+}
+
+let currentCategories = [];
+let categoriesLoaded = false;
+let categoryMutationVersion = 0;
+let expenseMutationVersion = 0;
+
+function isExplicitGuestMode() {
+  if (typeof window.expenseWiseGuestMode === 'boolean') {
+    return window.expenseWiseGuestMode;
+  }
+  return Boolean(window.sessionStorage &&
+    window.sessionStorage.getItem('expenseWiseGuestMode') === 'true');
+}
+
+async function refreshExpenseCategories(loadedCategories) {
   const categorySelect = document.getElementById('expenseCategory');
-  const categories = await window.DailyExpenseService.getCategories();
+  const categories = loadedCategories || await window.DailyExpenseService.getCategories();
+  currentCategories = categories;
+  categoriesLoaded = true;
   const selected = categorySelect ? categorySelect.value : '';
   if (categorySelect) {
     categorySelect.replaceChildren();
@@ -62,8 +84,8 @@ async function refreshExpenseCategories() {
   return categories;
 }
 
-async function refreshMonthlyExpenses(month) {
-  const expenses = (await window.DailyExpenseService.getExpenses())
+async function refreshMonthlyExpenses(month, loadedExpenses) {
+  const expenses = (loadedExpenses || await window.DailyExpenseService.getExpenses())
     .filter(expense => /^\d{4}-\d{2}$/.test(month) && expense.date.startsWith(month))
     .sort((a, b) => b.date.localeCompare(a.date));
   const total = expenses.reduce((sum, expense) => sum + Number(expense.amount), 0);
@@ -108,30 +130,20 @@ async function refreshMonthlyExpenses(month) {
   document.getElementById('emptyExpenseMessage').hidden = expenses.length > 0;
 }
 
-async function refreshCompletedMonthSummary() {
+async function refreshCompletedMonthSummary(loadedExpenses) {
   const now = new Date();
   const lastMonthDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   const lastMonth = formatMonth(lastMonthDate);
-  const total = (await window.DailyExpenseService.getExpenses())
+  const total = (loadedExpenses || await window.DailyExpenseService.getExpenses())
     .filter(expense => expense.date.startsWith(lastMonth))
     .reduce((sum, expense) => sum + Number(expense.amount), 0);
   document.getElementById('completedMonthSummary').textContent =
     `Last completed month (${lastMonth}): ₹${total.toFixed(2)}`;
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
+document.addEventListener('DOMContentLoaded', () => {
   const expenseForm = document.getElementById('dailyExpenseForm');
   if (!expenseForm) return;
-
-  try {
-    if (typeof window.initFirebaseAuth === 'function') {
-      await window.initFirebaseAuth();
-    }
-  } catch (error) {
-    console.error('Unable to initialize the current user:', error);
-    showDailyExpenseMessage('Unable to initialize your account. Please reload and try again.', true);
-    return;
-  }
 
   const now = new Date();
   const today = `${formatMonth(now)}-${String(now.getDate()).padStart(2, '0')}`;
@@ -140,24 +152,34 @@ document.addEventListener('DOMContentLoaded', async () => {
   dateInput.value = today;
   monthInput.value = formatMonth(now);
 
-  try {
-    await refreshExpenseCategories();
-    await refreshMonthlyExpenses(monthInput.value);
-    await refreshCompletedMonthSummary();
-  } catch (error) {
-    showDailyExpenseMessage(error.message, true);
-  }
-
-  monthInput.addEventListener('change', async () => {
-    try {
-      await refreshMonthlyExpenses(monthInput.value);
-    } catch (error) {
-      showDailyExpenseMessage(error.message, true);
-    }
-  });
-
   const categoryManager = document.getElementById('categoryManager');
   const toggleCategoryManager = document.getElementById('toggleCategoryManager');
+  const allCategories = document.getElementById('allCategories');
+  const toggleAllCategories = document.getElementById('toggleAllCategories');
+  let initializationErrorMessage = 'Unable to load your expenses.';
+  let resolveGuestMode;
+  const guestModeSelectedPromise = new Promise(resolve => {
+    resolveGuestMode = resolve;
+  });
+
+  if (isExplicitGuestMode()) resolveGuestMode(true);
+  window.addEventListener('expensewise-guest-mode-selected', () => resolveGuestMode(true));
+
+  const accountReadyPromise = (async () => {
+    if (isExplicitGuestMode() || (window.firebaseAuth && window.firebaseAuth.currentUser)) return true;
+    try {
+      if (typeof window.initFirebaseAuth === 'function') {
+        await Promise.race([window.initFirebaseAuth(), guestModeSelectedPromise]);
+      }
+      return true;
+    } catch (error) {
+      initializationErrorMessage = getDailyExpenseErrorMessage(error, 'Unable to initialize your account.');
+      showDailyExpenseMessage(initializationErrorMessage, true);
+      showCategoryMessage(initializationErrorMessage, true, 'categoryListMessage');
+      return false;
+    }
+  })();
+
   if (categoryManager && toggleCategoryManager) {
     toggleCategoryManager.addEventListener('click', () => {
       categoryManager.hidden = !categoryManager.hidden;
@@ -166,27 +188,67 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
+  if (allCategories && toggleAllCategories) {
+    toggleAllCategories.addEventListener('click', async () => {
+      allCategories.hidden = !allCategories.hidden;
+      toggleAllCategories.setAttribute('aria-expanded', String(!allCategories.hidden));
+      if (allCategories.hidden || categoriesLoaded) return;
+
+      showCategoryMessage('Loading categories...', false, 'categoryListMessage');
+      if (!await accountReadyPromise) {
+        showCategoryMessage(initializationErrorMessage, true, 'categoryListMessage');
+        return;
+      }
+      try {
+        const categoryVersion = categoryMutationVersion;
+        const categories = await window.DailyExpenseService.getCategories();
+        if (categoryVersion === categoryMutationVersion) {
+          await refreshExpenseCategories(categories);
+          showCategoryMessage('', false, 'categoryListMessage');
+        }
+      } catch (error) {
+        showCategoryMessage(getDailyExpenseErrorMessage(error, 'Unable to load categories.'), true, 'categoryListMessage');
+      }
+    });
+  }
+
   const categoryForm = document.getElementById('categoryForm');
   if (categoryForm) {
     categoryForm.addEventListener('submit', async event => {
       event.preventDefault();
       const input = document.getElementById('categoryName');
+      const submitButton = categoryForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      showCategoryMessage('Checking your saved categories...', false);
       try {
-        await window.DailyExpenseService.addCategory(input.value);
+        if (!await accountReadyPromise) {
+          showCategoryMessage(initializationErrorMessage, true);
+          return;
+        }
+        const categories = await window.DailyExpenseService.addCategory(input.value);
+        categoryMutationVersion += 1;
         input.value = '';
-        await refreshExpenseCategories();
-        showCategoryMessage('Category added.', false);
+        await refreshExpenseCategories(categories);
+        if (allCategories) allCategories.hidden = false;
+        if (toggleAllCategories) toggleAllCategories.setAttribute('aria-expanded', 'true');
+        showCategoryMessage('Category saved.', false);
+        showCategoryMessage('Category saved.', false, 'categoryListMessage');
       } catch (error) {
         if (error.message === 'That category already exists.') {
           try {
-            await refreshExpenseCategories();
+            const categories = await window.DailyExpenseService.getCategories();
+            await refreshExpenseCategories(categories);
           } catch (refreshError) {
             console.error('Unable to refresh categories after a duplicate:', refreshError);
             showCategoryMessage('This category already exists, but the category list could not be refreshed.', true);
             return;
           }
         }
-        showCategoryMessage(error.message || 'Unable to add this category.', true);
+        const message = getDailyExpenseErrorMessage(error, 'Unable to save this category.');
+        showCategoryMessage(message, true);
+        showCategoryMessage(message, true, 'categoryListMessage');
+      } finally {
+        submitButton.disabled = false;
       }
     });
   }
@@ -195,25 +257,47 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (categoryList) {
     categoryList.addEventListener('click', async event => {
       const button = event.target.closest('.remove-category');
-      if (!button) return;
+      if (!button || button.disabled) return;
+      button.disabled = true;
+      showCategoryMessage('Removing category...', false, 'categoryListMessage');
       try {
-        await window.DailyExpenseService.removeCategory(button.dataset.categoryId);
-        await refreshExpenseCategories();
-        showCategoryMessage('Category removed. Previously saved expenses remain in history.', false);
+        if (!await accountReadyPromise) {
+          showCategoryMessage(initializationErrorMessage, true, 'categoryListMessage');
+          return;
+        }
+        const categories = await window.DailyExpenseService.removeCategory(button.dataset.categoryId);
+        categoryMutationVersion += 1;
+        await refreshExpenseCategories(categories);
+        showCategoryMessage('Category removed. Previously saved expenses remain in history.', false, 'categoryListMessage');
       } catch (error) {
-        showCategoryMessage(error.message || 'Unable to remove this category.', true);
+        showCategoryMessage(getDailyExpenseErrorMessage(error, 'Unable to remove this category.'), true, 'categoryListMessage');
+      } finally {
+        button.disabled = false;
       }
     });
   }
 
+  let savingExpense = false;
   expenseForm.addEventListener('submit', async event => {
     event.preventDefault();
+    if (savingExpense) return;
+    savingExpense = true;
+    const submitButton = expenseForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    showDailyExpenseMessage('Checking your saved categories...', false);
     try {
+      if (!await accountReadyPromise) {
+        showDailyExpenseMessage(initializationErrorMessage, true);
+        return;
+      }
       const amount = Number(document.getElementById('expenseAmount').value);
       const category = document.getElementById('expenseCategory').value;
       const date = dateInput.value;
-      const categories = await window.DailyExpenseService.getCategories();
-      if (!category || !categories.some(savedCategory => savedCategory.name === category)) {
+      if (!categoriesLoaded) {
+        const categories = await window.DailyExpenseService.getCategories();
+        await refreshExpenseCategories(categories);
+      }
+      if (!category || !currentCategories.some(savedCategory => savedCategory.name === category)) {
         showDailyExpenseMessage('Please choose one of your saved categories.', true);
         return;
       }
@@ -222,44 +306,104 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
 
-      await window.DailyExpenseService.saveExpense({
+      showDailyExpenseMessage('Saving expense...', false);
+      const expenses = await window.DailyExpenseService.saveExpense({
         id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
         date,
         category,
         amount
       });
+      expenseMutationVersion += 1;
       expenseForm.reset();
       dateInput.value = today;
       monthInput.value = date.slice(0, 7);
       showDailyExpenseMessage('Expense added.', false);
-      await refreshMonthlyExpenses(monthInput.value);
-      await refreshCompletedMonthSummary();
+      await refreshMonthlyExpenses(monthInput.value, expenses);
+      await refreshCompletedMonthSummary(expenses);
     } catch (error) {
-      showDailyExpenseMessage(error.message || 'Could not save this expense.', true);
+      showDailyExpenseMessage(getDailyExpenseErrorMessage(error, 'Could not save this expense.'), true);
+    } finally {
+      savingExpense = false;
+      submitButton.disabled = false;
     }
   });
 
   document.getElementById('dailyExpenseRows').addEventListener('click', async event => {
     const button = event.target.closest('.delete-daily-expense');
-    if (!button || !window.confirm('Delete this expense?')) return;
+    if (!button || button.disabled || !window.confirm('Delete this expense?')) return;
+    button.disabled = true;
 
     try {
-      await window.DailyExpenseService.removeExpense(button.dataset.expenseId);
-      await refreshMonthlyExpenses(monthInput.value);
-      await refreshCompletedMonthSummary();
+      if (!await accountReadyPromise) {
+        showDailyExpenseMessage(initializationErrorMessage, true);
+        return;
+      }
+      const expenses = await window.DailyExpenseService.removeExpense(button.dataset.expenseId);
+      expenseMutationVersion += 1;
+      await refreshMonthlyExpenses(monthInput.value, expenses);
+      await refreshCompletedMonthSummary(expenses);
       showDailyExpenseMessage('Expense deleted.', false);
     } catch (error) {
-      showDailyExpenseMessage(error.message || 'Could not delete this expense.', true);
+      showDailyExpenseMessage(getDailyExpenseErrorMessage(error, 'Could not delete this expense.'), true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  const initialDataPromise = (async () => {
+    showDailyExpenseMessage('Loading your expenses...', false);
+    showCategoryMessage('Loading your categories...', false, 'categoryListMessage');
+    try {
+      if (!await accountReadyPromise) return false;
+      const categoryVersion = categoryMutationVersion;
+      const expenseVersion = expenseMutationVersion;
+      const [categories, expenses] = await Promise.all([
+        window.DailyExpenseService.getCategories(),
+        window.DailyExpenseService.getExpenses()
+      ]);
+      if (categoryVersion === categoryMutationVersion) {
+        await refreshExpenseCategories(categories);
+      }
+      if (expenseVersion === expenseMutationVersion) {
+        await refreshMonthlyExpenses(monthInput.value, expenses);
+        await refreshCompletedMonthSummary(expenses);
+        showDailyExpenseMessage('', false);
+      }
+      if (categoryVersion === categoryMutationVersion) {
+        showCategoryMessage('', false, 'categoryListMessage');
+      }
+      return true;
+    } catch (error) {
+      console.error('Unable to initialize daily expenses:', error);
+      initializationErrorMessage = getDailyExpenseErrorMessage(error, 'Unable to load your expenses.');
+      showDailyExpenseMessage(initializationErrorMessage, true);
+      showCategoryMessage(initializationErrorMessage, true, 'categoryListMessage');
+      return false;
+    }
+  })();
+
+  monthInput.addEventListener('change', async () => {
+    try {
+      if (!await initialDataPromise) return;
+      const expenses = await window.DailyExpenseService.getExpenses();
+      await refreshMonthlyExpenses(monthInput.value, expenses);
+    } catch (error) {
+      showDailyExpenseMessage(getDailyExpenseErrorMessage(error, 'Unable to refresh expenses.'), true);
     }
   });
 
   window.addEventListener('daily-expenses-updated', async () => {
     try {
-      await refreshExpenseCategories();
-      await refreshMonthlyExpenses(monthInput.value);
-      await refreshCompletedMonthSummary();
+      if (!await initialDataPromise) return;
+      const [categories, expenses] = await Promise.all([
+        window.DailyExpenseService.getCategories(),
+        window.DailyExpenseService.getExpenses()
+      ]);
+      await refreshExpenseCategories(categories);
+      await refreshMonthlyExpenses(monthInput.value, expenses);
+      await refreshCompletedMonthSummary(expenses);
     } catch (error) {
-      showDailyExpenseMessage(error.message || 'Unable to refresh expense data.', true);
+      showDailyExpenseMessage(getDailyExpenseErrorMessage(error, 'Unable to refresh expense data.'), true);
     }
   });
 });

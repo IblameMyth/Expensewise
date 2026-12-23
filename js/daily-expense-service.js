@@ -1,7 +1,10 @@
 // Signed-in users use their private Firestore collections; guests use local storage.
 window.DailyExpenseService = {
   getStorageContext() {
-    const user = window.firebaseAuth && window.firebaseAuth.currentUser;
+    const guestMode = typeof window.expenseWiseGuestMode === 'boolean'
+      ? window.expenseWiseGuestMode
+      : window.sessionStorage && window.sessionStorage.getItem('expenseWiseGuestMode') === 'true';
+    const user = guestMode ? null : window.firebaseAuth && window.firebaseAuth.currentUser;
     if (user && user.uid && !user.uid.startsWith('guest_')) {
       if (!window.firebaseFirestore) {
         throw new Error('Firestore is unavailable for this signed-in account.');
@@ -90,17 +93,20 @@ window.DailyExpenseService = {
     }
 
     const { userId, firestore } = this.getStorageContext();
+    let addedCategory;
     if (firestore) {
       const categoryRef = this.getCategoryCollection(firestore, userId).doc();
       await categoryRef.set({ name: categoryName });
+      addedCategory = { id: categoryRef.id, name: categoryName };
     } else {
-      categories.push({
+      addedCategory = {
         id: `category-${Date.now()}-${Math.random().toString(36).slice(2)}`,
         name: categoryName
-      });
+      };
+      categories.push(addedCategory);
       localStorage.setItem(this.getLocalCategoriesKey(userId), JSON.stringify(categories));
     }
-    return this.getCategories();
+    return firestore ? [...categories, addedCategory] : categories;
   },
 
   async removeCategory(id) {

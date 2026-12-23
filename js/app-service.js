@@ -50,6 +50,14 @@ const UIManager = {
   },
 
   continueAsGuest() {
+    window.expenseWiseGuestMode = true;
+    try {
+      window.sessionStorage.setItem('expenseWiseGuestMode', 'true');
+    } catch (error) {
+      console.error('Unable to persist guest mode for this session:', error);
+    }
+    window.dispatchEvent(new Event('expensewise-guest-mode-selected'));
+
     const authContainer = document.getElementById('auth-container');
     const mainContent = document.getElementById('main-content');
     if (authContainer) authContainer.style.display = 'none';

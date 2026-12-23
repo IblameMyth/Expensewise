@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ExpenseWise</title>
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="images/pwa-icon.svg" type="image/svg+xml">
   <!-- Stylesheets -->
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="expense_manager.css">
@@ -28,6 +32,7 @@
   
   <!-- Expense Manager Scripts -->
   <script src="expense_manager.js"></script>
+  <script src="js/pwa-install.js" defer></script>
   
   <!-- Remember Me Handler -->
   <script>
@@ -96,6 +101,7 @@
     <nav class="header-buttons" aria-label="Main navigation">
       <a class="dashboard-nav-button" href="welcome.html">Home</a>
       <a class="dashboard-nav-button" href="expense_manager_system.html" aria-current="page">Dashboard</a>
+      <button id="installAppButton" class="dashboard-nav-button install-app-button" type="button">Install app</button>
       <button class="theme-toggle animated-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark mode">🌙 Dark Mode</button>
     </nav>
   </header>
@@ -107,17 +113,25 @@
         <h2>Daily expenses</h2>
         <p class="dashboard-intro-copy">Add an expense, organize it your way, and review your month at a glance.</p>
       </div>
-      <button id="toggleCategoryManager" type="button" class="btn" aria-controls="categoryManager" aria-expanded="false">＋ Add Category</button>
+      <div class="dashboard-page-actions">
+        <button id="toggleCategoryManager" type="button" class="btn" aria-controls="categoryManager" aria-expanded="false">＋ Add Category</button>
+        <button id="toggleAllCategories" type="button" class="btn" aria-controls="allCategories" aria-expanded="false">View all categories</button>
+      </div>
     </div>
 
     <section id="categoryManager" class="category-manager" hidden>
-      <h3>Manage Your Categories</h3>
+      <h3>Add a Category</h3>
       <form id="categoryForm" class="category-form">
         <label for="categoryName" class="visually-hidden">New category name</label>
         <input id="categoryName" type="text" maxlength="40" placeholder="Enter a category name" required />
         <button type="submit" class="btn">Save Category</button>
       </form>
       <p id="categoryMessage" role="status"></p>
+    </section>
+
+    <section id="allCategories" class="category-manager" hidden>
+      <h3>All Categories</h3>
+      <p id="categoryListMessage" role="status"></p>
       <div id="categoryList" class="category-list"></div>
       <p id="emptyCategoryMessage" hidden>No categories yet. Add your first category above.</p>
     </section>

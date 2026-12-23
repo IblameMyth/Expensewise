@@ -880,7 +880,8 @@ footer a:hover {
   background: rgba(0, 0, 0, 0.25);
 }
 
-#categoryManager {
+#categoryManager,
+#allCategories {
   margin: 0 0 20px;
   padding: 20px;
   border: 1px solid var(--glass-border);
@@ -888,7 +889,8 @@ footer a:hover {
   background: rgba(0, 0, 0, 0.25);
 }
 
-#categoryManager[hidden] {
+#categoryManager[hidden],
+#allCategories[hidden] {
   display: none !important;
 }
 
@@ -1765,6 +1767,7 @@ main > div,
 
 .daily-budget-pane,
 #categoryManager,
+#allCategories,
 #clearMonthSection {
   padding: 26px;
   border: 1px solid rgba(148, 163, 184, 0.2);
@@ -1775,6 +1778,7 @@ main > div,
 
 .daily-budget-pane h3,
 #categoryManager h3,
+#allCategories h3,
 #clearMonthSection h3 {
   margin: 0 0 8px;
   color: var(--text);
@@ -2019,6 +2023,7 @@ main > div,
 
 [data-theme="light"] .daily-budget-pane,
 [data-theme="light"] #categoryManager,
+[data-theme="light"] #allCategories,
 [data-theme="light"] #clearMonthSection {
   border-color: #e2e8f0;
   background: #ffffff;
@@ -2219,6 +2224,13 @@ body.expense-dashboard #main-content {
   justify-content: space-between;
   gap: 24px;
   margin: 0 0 24px;
+}
+
+.dashboard-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 .dashboard-eyebrow {
@@ -2427,8 +2439,8 @@ html[data-theme="light"].expense-dashboard-document {
     gap: 18px;
   }
 
-  #toggleCategoryManager {
-    align-self: flex-start;
+  .dashboard-page-actions {
+    justify-content: flex-start;
   }
 }
 
@@ -2454,8 +2466,12 @@ html[data-theme="light"].expense-dashboard-document {
     padding: 0;
   }
 
-  #toggleCategoryManager {
-    align-self: stretch;
+  .dashboard-page-actions {
+    width: 100%;
+  }
+
+  .dashboard-page-actions .btn {
+    flex: 1 1 45%;
   }
 
   #auth-container .auth-card {

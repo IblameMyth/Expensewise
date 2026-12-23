@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome to ExpenseWise</title>
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="images/pwa-icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <style>
         :root {
@@ -991,6 +995,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="firebase-config.js"></script>
+    <script src="js/pwa-install.js" defer></script>
 </head>
 <body class="welcome-page">
     <main class="welcome-shell">
@@ -1001,6 +1006,7 @@
             </a>
             <div class="welcome-nav-actions">
                 <a class="welcome-nav-link" href="ExpenseWise%20Main.html">Dashboard</a>
+                <button id="installAppButton" class="welcome-nav-link install-app-button" type="button">Install app</button>
                 <button class="welcome-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark mode">🌓</button>
             </div>
         </nav>

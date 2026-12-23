@@ -88,5 +88,9 @@ ExpenseWise/
 Daily expenses and user-defined categories are stored in Firestore under
 `users/{uid}/dailyExpenses` and `users/{uid}/dailyCategories`; guest data stays
 local to the browser. The rules in `firestore.rules` restrict reads and writes
-to the authenticated user's UID. Publish them in Firebase Console under
-Firestore Database > Rules.
+to the authenticated user's UID. Publish them with
+`firebase deploy --only firestore:rules --project <project-id>` or in Firebase
+Console under Firestore Database > Rules.
+
+On the dashboard, use **View all categories** to browse or remove saved
+categories independently of the add-category form.
