@@ -422,3 +422,15 @@
     font-size: 14px;
   }
 }
+
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
+  scroll-behavior: auto !important;
+}
+
+*:hover,
+*:focus {
+  transform: none !important;
+}

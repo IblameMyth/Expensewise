@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -489,134 +489,539 @@
             will-change: transform, box-shadow;
         }
     </style>
-    
+    <style>
+        html,
+        body {
+            min-height: 100%;
+            background:
+                radial-gradient(ellipse at 10% 0%, rgba(59, 130, 246, 0.18), transparent 38%),
+                radial-gradient(ellipse at 90% 15%, rgba(16, 185, 129, 0.12), transparent 34%),
+                #0b1120 !important;
+        }
+
+        body.welcome-page {
+            display: block;
+            min-height: 100vh;
+            padding: 24px;
+            color: #e2e8f0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .welcome-shell {
+            width: min(100%, 1080px);
+            margin: 0 auto;
+        }
+
+        .welcome-nav,
+        .welcome-brand,
+        .welcome-nav-actions,
+        .welcome-hero-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .welcome-nav {
+            justify-content: space-between;
+            gap: 20px;
+            padding: 8px 0 28px;
+        }
+
+        .welcome-brand {
+            gap: 10px;
+            color: #f8fafc;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .welcome-brand img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+        }
+
+        .welcome-nav-actions {
+            gap: 10px;
+        }
+
+        .welcome-nav-link,
+        .welcome-theme-toggle {
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 15px;
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.6);
+            color: #e2e8f0 !important;
+            font: inherit;
+            font-size: 0.9rem;
+            text-decoration: none;
+            text-shadow: none !important;
+        }
+
+        .welcome-theme-toggle {
+            width: 42px;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .welcome-hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+            align-items: center;
+            gap: 44px;
+            padding: clamp(30px, 6vw, 64px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.84));
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
+        }
+
+        .welcome-eyebrow {
+            margin: 0 0 16px;
+            color: #93c5fd !important;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-shadow: none !important;
+            text-transform: uppercase;
+        }
+
+        .welcome-hero h1 {
+            max-width: 650px;
+            margin: 0;
+            color: #f8fafc !important;
+            font-size: clamp(2.5rem, 6vw, 4.25rem);
+            line-height: 1.04;
+            letter-spacing: -0.055em;
+            text-shadow: none !important;
+        }
+
+        .welcome-hero-copy {
+            max-width: 620px;
+            margin: 20px 0 0;
+            color: #cbd5e1 !important;
+            font-size: 1.05rem;
+            line-height: 1.75;
+            text-shadow: none !important;
+        }
+
+        .welcome-hero-actions {
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .welcome-button {
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 19px;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            border-radius: 13px;
+            color: #e2e8f0 !important;
+            font-size: 0.92rem;
+            font-weight: 650;
+            text-decoration: none;
+            text-shadow: none !important;
+        }
+
+        .welcome-button-primary {
+            border-color: transparent;
+            background: linear-gradient(110deg, #3b82f6, #10b981);
+            color: #fff !important;
+        }
+
+        .welcome-auth-panel {
+            padding: 24px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 20px;
+            background: rgba(2, 6, 23, 0.32);
+        }
+
+        .welcome-auth-panel h2 {
+            margin: 0 0 8px;
+            color: #f8fafc !important;
+            font-size: 1.3rem;
+            letter-spacing: -0.03em;
+            text-shadow: none !important;
+        }
+
+        .welcome-auth-panel > p {
+            margin: 0 0 18px;
+            color: #94a3b8 !important;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            text-shadow: none !important;
+        }
+
+        #authStatus {
+            margin: 0 0 16px;
+            padding: 12px 14px;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.72);
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        #rememberMeSection {
+            margin-bottom: 16px;
+        }
+
+        #rememberMeSection label {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #cbd5e1;
+            font-size: 0.85rem;
+        }
+
+        #rememberMeCheckboxWelcome {
+            width: 17px;
+            height: 17px;
+            margin: 0;
+            accent-color: #3b82f6;
+        }
+
+        #rememberMeSection p {
+            margin: 6px 0 0 26px;
+            color: #94a3b8 !important;
+            font-size: 0.75rem;
+            text-shadow: none !important;
+        }
+
+        .welcome-auth-buttons {
+            display: grid;
+            gap: 10px;
+        }
+
+        .welcome-auth-button {
+            width: 100%;
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 12px;
+            color: white;
+            font: inherit;
+            font-size: 0.9rem;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        #signInBtn {
+            background: #fff;
+            color: #1f2937;
+        }
+
+        #signOutBtn {
+            background: #b91c1c;
+        }
+
+        .welcome-content-section {
+            margin-top: 56px;
+        }
+
+        .welcome-section-heading {
+            margin-bottom: 22px;
+        }
+
+        .welcome-section-heading p {
+            margin: 0 0 8px;
+            color: #93c5fd !important;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-shadow: none !important;
+            text-transform: uppercase;
+        }
+
+        .welcome-section-heading h2 {
+            margin: 0;
+            color: #f8fafc !important;
+            font-size: clamp(1.7rem, 4vw, 2.3rem);
+            letter-spacing: -0.04em;
+            text-shadow: none !important;
+        }
+
+        .welcome-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .welcome-feature-card {
+            min-height: 190px;
+            padding: 22px;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 18px;
+            background: rgba(15, 23, 42, 0.68);
+        }
+
+        .welcome-feature-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.16);
+            color: #93c5fd;
+            font-size: 1.1rem;
+        }
+
+        .welcome-feature-card h3 {
+            margin: 0 0 9px;
+            color: #f8fafc !important;
+            font-size: 1rem;
+            text-shadow: none !important;
+        }
+
+        .welcome-feature-card p {
+            margin: 0;
+            color: #94a3b8 !important;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            text-shadow: none !important;
+        }
+
+        .welcome-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-top: 48px;
+            padding: 22px 0 8px;
+            border-top: 1px solid rgba(148, 163, 184, 0.18);
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .welcome-footer-links {
+            display: flex;
+            gap: 18px;
+        }
+
+        .welcome-footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .welcome-page p {
+            text-shadow: none !important;
+        }
+
+        [data-theme="light"] body.welcome-page,
+        html[data-theme="light"],
+        html[data-theme="light"] body {
+            color: #0f172a;
+            background:
+                radial-gradient(ellipse at 10% 0%, rgba(59, 130, 246, 0.12), transparent 38%),
+                radial-gradient(ellipse at 90% 15%, rgba(16, 185, 129, 0.1), transparent 34%),
+                #f8fafc !important;
+        }
+
+        [data-theme="light"] .welcome-hero,
+        [data-theme="light"] .welcome-feature-card {
+            border-color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.88);
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.06);
+        }
+
+        [data-theme="light"] .welcome-brand,
+        [data-theme="light"] .welcome-hero h1,
+        [data-theme="light"] .welcome-section-heading h2,
+        [data-theme="light"] .welcome-feature-card h3,
+        [data-theme="light"] .welcome-auth-panel h2 {
+            color: #0f172a !important;
+        }
+
+        [data-theme="light"] .welcome-hero-copy,
+        [data-theme="light"] .welcome-feature-card p,
+        [data-theme="light"] .welcome-auth-panel > p,
+        [data-theme="light"] #rememberMeSection label {
+            color: #475569 !important;
+        }
+
+        [data-theme="light"] .welcome-auth-panel,
+        [data-theme="light"] .welcome-nav-link,
+        [data-theme="light"] .welcome-theme-toggle {
+            border-color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.85);
+            color: #334155 !important;
+        }
+
+        [data-theme="light"] #authStatus {
+            border-color: #e2e8f0;
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        [data-theme="light"] .welcome-footer {
+            border-color: #e2e8f0;
+            color: #64748b;
+        }
+
+        [data-theme="light"] .welcome-footer a {
+            color: #334155;
+        }
+
+        .welcome-nav-link:focus-visible,
+        .welcome-theme-toggle:focus-visible,
+        .welcome-button:focus-visible,
+        .welcome-auth-button:focus-visible,
+        .welcome-footer a:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 860px) {
+            .welcome-hero {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .welcome-feature-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            body.welcome-page {
+                padding: 14px;
+            }
+
+            .welcome-nav {
+                padding-bottom: 18px;
+            }
+
+            .welcome-nav-link {
+                padding: 0 11px;
+                font-size: 0.82rem;
+            }
+
+            .welcome-hero {
+                padding: 28px 22px;
+                border-radius: 22px;
+            }
+
+            .welcome-hero h1 {
+                font-size: clamp(2.3rem, 13vw, 3.2rem);
+            }
+
+            .welcome-feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-feature-card {
+                min-height: 0;
+            }
+
+            .welcome-content-section {
+                margin-top: 42px;
+            }
+
+            .welcome-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="firebase-config.js"></script>
 </head>
-<body>
-    <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
-    
-    <div class="floating-elements">
-        <div class="floating-circle"></div>
-        <div class="floating-circle"></div>
-        <div class="floating-circle"></div>
-    </div>
+<body class="welcome-page">
+    <main class="welcome-shell">
+        <nav class="welcome-nav" aria-label="Main navigation">
+            <a class="welcome-brand" href="welcome.html">
+                <img src="images/logo.png" alt="">
+                <span>ExpenseWise</span>
+            </a>
+            <div class="welcome-nav-actions">
+                <a class="welcome-nav-link" href="ExpenseWise%20Main.html">Dashboard</a>
+                <button class="welcome-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark mode">🌓</button>
+            </div>
+        </nav>
+        <section class="welcome-hero">
+            <div>
+                <p class="welcome-eyebrow">Personal finance, made practical</p>
+                <h1>Know where your money goes.</h1>
+                <p class="welcome-hero-copy">
+                    Record daily spending, organize it with categories you choose, and review your month
+                    without the clutter of preset budgets.
+                </p>
+                
+            </div>
 
-    <div class="welcome-container">
-        <div class="logo">
-            <img src="images/logo.png" alt="ExpenseWise Logo" class="logo-img">
-            <span>ExpenseWise</span>
-        </div>
-        <div class="tagline">Smart Expense Management for Modern Life</div>
+            <aside class="welcome-auth-panel" aria-labelledby="welcome-auth-heading">
+                <h2 id="welcome-auth-heading">Your account</h2>
+                <p>Sign in with Google to keep your expenses associated with your account, or continue as a guest from the dashboard.</p>
+                <div id="authStatus" role="status" aria-live="polite">Checking sign-in status…</div>
 
-        <div class="features">
-            <div class="feature-card">
-                <div class="feature-icon">📊</div>
-                <div class="feature-title">Smart Analytics</div>
-                <div class="feature-desc">Get detailed insights into your spending patterns with beautiful charts and reports</div>
+                <div id="rememberMeSection" hidden>
+                    <label for="rememberMeCheckboxWelcome">
+                        <input type="checkbox" id="rememberMeCheckboxWelcome" checked>
+                        <span>Remember me</span>
+                    </label>
+                    <p>Stay signed in on this device.</p>
+                </div>
+
+                <div class="welcome-auth-buttons">
+                    <button id="signInBtn" type="button" onclick="handleSignInWelcome()" class="welcome-auth-button" hidden>
+                        Continue with Google
+                    </button>
+                    <button id="signOutBtn" type="button" onclick="handleSignOut()" class="welcome-auth-button" hidden>
+                        Sign out
+                    </button>
+                </div>
+            </aside>
+        </section>
+
+        <section class="welcome-content-section" aria-labelledby="welcome-features-heading">
+            <div class="welcome-section-heading">
+                <p>Made for everyday use</p>
+                <h2 id="welcome-features-heading">A clear view of your spending.</h2>
             </div>
             
-            <div class="feature-card">
-                <div class="feature-icon">🔒</div>
-                <div class="feature-title">Secure & Private</div>
-                <div class="feature-desc">Your data stays safe with device-specific encryption and advanced security features</div>
-            </div>
-            
-            <div class="feature-card">
-                <div class="feature-icon">📱</div>
-                <div class="feature-title">Multi-Category Tracking</div>
-                <div class="feature-desc">Track expenses across Food, Travel, Entertainment, EMI, Vacation and more</div>
-            </div>
-        </div>
+        </section>
 
-        <div class="stats">
-            <div class="stat-item">
-                <div class="stat-number">100%</div>
-                <div class="stat-label">Secure</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number">∞</div>
-                <div class="stat-label">Accounts</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number">6</div>
-                <div class="stat-label">Expense Categories</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number">24/7</div>
-                <div class="stat-label">Available</div>
-            </div>
-        </div>
-
-        <div class="cta-section">
-            <h2 style="margin-bottom: 1rem; color: var(--text);">Ready to Take Control of Your Finances?</h2>
-            <p style="color: var(--muted); margin-bottom: 1.5rem;">Sign in with Google to enable data isolation across devices</p>
-            
-            <!-- User Status & Sign In-->
-            <div id="authStatus" style="margin-bottom: 1.5rem; padding: 12px; background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);">
-                <span style="color: #f59e0b;">⏳ Loading...</span>
-            </div>
-            
-            <!-- Remember Me Checkbox for Welcome Page -->
-            <div id="rememberMeSection" style="display:none; margin-bottom: 1rem; text-align:left; max-width:300px; margin-left:auto; margin-right:auto;">
-              <label style="display:flex; align-items:center; gap:8px; color:var(--text); cursor:pointer;">
-                <input type="checkbox" id="rememberMeCheckboxWelcome" checked style="width:18px; height:18px; cursor:pointer;">
-                <span style="font-size:14px;">Remember me (Stay signed in)</span>
-              </label>
-              <p style="font-size:12px; color:var(--muted); margin:6px 0 0 26px;">Uncheck to sign out when you close the browser</p>
-            </div>
-            
-            <div class="cta-buttons">
-                <button id="signInBtn" onclick="handleSignInWelcome()" class="btn btn-primary" style="display:none;">
-                    🔵 Sign In with Google
-                </button>
-                <button id="signOutBtn" onclick="handleSignOut()" class="btn" style="display:none; background: #dc2626;">
-                    📴 Sign Out
-                </button>
-                <a href="expense_manager_system.html" class="btn btn-primary">
-                    🚀 Get Started Now
-                </a>
-            </div>
-        </div>
-
-        <div class="footer-text">
-            <p>✨ Start managing your expenses smartly today!</p>
-            <p style="margin-top: 1rem; font-size: 0.8rem;">Secure • Fast • Reliable • Free</p>
-            <p style="margin-top: 1rem;">
-                <a href="about.html">📊 About</a> | 
-                <a href="contact.html">📧 Contact</a>
-            </p>
-        </div>
-    </div>
+        <footer class="welcome-footer">
+            <span>ExpenseWise · A clearer view of everyday spending.</span>
+            <nav class="welcome-footer-links" aria-label="Footer navigation">
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </footer>
+    </main>
 
     <script>
-        // Theme Management
-        function initTheme() {
-            const savedTheme = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            updateThemeButton();
-        }
-
-        function updateThemeButton() {
-            const btn = document.querySelector('.theme-toggle');
-            const current = document.documentElement.getAttribute('data-theme');
-            if (btn) {
-                btn.textContent = current === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            const button = document.querySelector('.welcome-theme-toggle');
+            if (button) {
+                button.textContent = theme === 'dark' ? '☀️' : '🌙';
+                button.setAttribute('aria-pressed', String(theme === 'dark'));
+                button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
             }
         }
 
         function toggleTheme() {
-            const current = document.documentElement.getAttribute('data-theme');
-            const newTheme = current === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateThemeButton();
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
         }
 
-        // Firebase Auth State Management
         async function handleSignInWelcome() {
             try {
                 const rememberMe = document.getElementById('rememberMeCheckboxWelcome').checked;
@@ -625,10 +1030,10 @@
                 updateAuthUI();
             } catch (error) {
                 console.error('Sign in error:', error);
+                document.getElementById('authStatus').textContent = 'Unable to sign in. Please try again.';
             }
         }
-        
-        // Legacy function for compatibility
+
         async function handleSignIn() {
             await handleSignInWelcome();
         }
@@ -639,142 +1044,51 @@
                 updateAuthUI();
             } catch (error) {
                 console.error('Sign out error:', error);
+                document.getElementById('authStatus').textContent = 'Unable to sign out. Please try again.';
             }
         }
 
         function updateAuthUI() {
             const authStatus = document.getElementById('authStatus');
-            const signInBtn = document.getElementById('signInBtn');
-            const signOutBtn = document.getElementById('signOutBtn');
+            const signInButton = document.getElementById('signInBtn');
+            const signOutButton = document.getElementById('signOutBtn');
             const rememberMeSection = document.getElementById('rememberMeSection');
             const user = window.firebaseAuth ? window.firebaseAuth.currentUser : null;
 
             if (user) {
-                authStatus.innerHTML = `<span style="color: #10b981;">🔵 Signed in as: <strong>${user.email}</strong></span>`;
-                signInBtn.style.display = 'none';
-                signOutBtn.style.display = 'inline-flex';
-                if (rememberMeSection) rememberMeSection.style.display = 'none';
-            } else {
-                authStatus.innerHTML = '<span style="color: #f59e0b;">👤 Guest Mode - Sign in for data isolation</span>';
-                signInBtn.style.display = 'inline-flex';
-                signOutBtn.style.display = 'none';
-                if (rememberMeSection) rememberMeSection.style.display = 'block';
-                
-                // Initialize checkbox from localStorage
-                const rememberMe = localStorage.getItem('rememberMe');
-                const checkbox = document.getElementById('rememberMeCheckboxWelcome');
-                if (checkbox && rememberMe !== null) {
-                  checkbox.checked = rememberMe === 'true';
-                }
+                authStatus.textContent = `Signed in as ${user.email || user.displayName || 'your Google account'}.`;
+                signInButton.hidden = true;
+                signOutButton.hidden = false;
+                rememberMeSection.hidden = true;
+                return;
             }
+
+            authStatus.textContent = 'You are browsing as a guest. Sign in to sync your account data.';
+            signInButton.hidden = false;
+            signOutButton.hidden = true;
+            rememberMeSection.hidden = false;
+
+            const rememberMe = localStorage.getItem('rememberMe');
+            const checkbox = document.getElementById('rememberMeCheckboxWelcome');
+            if (rememberMe !== null) checkbox.checked = rememberMe === 'true';
         }
 
-        // Add smooth scrolling and animations
-        function scrollToFeatures() {
-            document.querySelector('.features').scrollIntoView({ 
-                behavior: 'smooth' 
-            });
-        }
+        document.addEventListener('DOMContentLoaded', async () => {
+            setTheme(localStorage.getItem('theme') || 'light');
 
-        // Add some interactive animations
-        document.addEventListener('DOMContentLoaded', async function() {
-            // Initialize theme
-            initTheme();
-            
-            // Initialize Firebase Auth
-            if (window.firebaseAuth) {
-                try {
-                    if (typeof initFirebaseAuth !== 'undefined') {
-                        await initFirebaseAuth();
-                    }
-                    window.firebaseAuth.onAuthStateChanged(updateAuthUI);
-                } catch (error) {
-                    console.error('Auth init error:', error);
-                    document.getElementById('authStatus').innerHTML = '<span style="color: #dc2626;">❌ Auth Error</span>';
-                }
+            if (!window.firebaseAuth || typeof initFirebaseAuth !== 'function') {
+                document.getElementById('authStatus').textContent = 'Google sign-in is currently unavailable.';
+                return;
             }
-            
-            const featureCards = document.querySelectorAll('.feature-card');
-            
-            featureCards.forEach((card, index) => {
-                card.style.animationDelay = `${index * 0.2}s`;
-                card.style.animation = 'slideIn 0.8s ease-out';
-            });
 
-            // Add click effect to buttons
-            const buttons = document.querySelectorAll('.btn');
-            buttons.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    this.style.transform = 'scale(0.95)';
-                    setTimeout(() => {
-                        this.style.transform = '';
-                    }, 150);
-                });
-            });
-
-            // Add particle effect on mouse move
-            document.addEventListener('mousemove', function(e) {
-                if (Math.random() > 0.98) {
-                    createParticle(e.clientX, e.clientY);
-                }
-            });
+            try {
+                await initFirebaseAuth();
+                window.firebaseAuth.onAuthStateChanged(updateAuthUI);
+            } catch (error) {
+                console.error('Auth init error:', error);
+                document.getElementById('authStatus').textContent = 'Unable to load sign-in. Please refresh and try again.';
+            }
         });
-
-        function createParticle(x, y) {
-            const particle = document.createElement('div');
-            const tx = Math.random() * 100 - 50;
-            
-            particle.style.cssText = `
-                position: fixed;
-                left: ${x}px;
-                top: ${y}px;
-                width: 4px;
-                height: 4px;
-                background: linear-gradient(135deg, #3b82f6, #10b981);
-                border-radius: 50%;
-                pointer-events: none;
-                z-index: 1000;
-                will-change: transform, opacity;
-                --tx: ${tx}px;
-                animation: particleFloat 2s ease-out forwards;
-            `;
-            
-            document.body.appendChild(particle);
-            
-            setTimeout(() => {
-                particle.remove();
-            }, 2000);
-        }
-
-        // Add CSS for particle animation
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes particleFloat {
-                0% {
-                    opacity: 1;
-                    transform: translate(0, 0) scale(1);
-                }
-                100% {
-                    opacity: 0;
-                    transform: translate(${Math.random() * 100 - 50}px, -50px) scale(0);
-                }
-            }
-        `;
-        document.head.appendChild(style);
-
-        // Redirect to login after 30 seconds of inactivity (optional)
-        let inactivityTimer;
-        function resetInactivityTimer() {
-            clearTimeout(inactivityTimer);
-            inactivityTimer = setTimeout(() => {
-                // Uncomment below to auto-redirect after 30 seconds
-                // window.location.href = 'login.html';
-            }, 30000);
-        }
-
-        document.addEventListener('mousemove', resetInactivityTimer);
-        document.addEventListener('keypress', resetInactivityTimer);
-        resetInactivityTimer();
     </script>
 </body>
 </html>

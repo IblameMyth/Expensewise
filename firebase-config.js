@@ -186,8 +186,8 @@ function updateUIForUser(user) {
           </div>
         </div>
         <div class="user-actions">
-          <button onclick="window.location.href='categories.html#future'" class="menu-item-btn" style="width:100%; text-align:left; padding:12px; background:transparent; border:none; cursor:pointer; font-size:14px; color:var(--text); transition:background 0.2s;" onmouseover="this.style.background='rgba(37,99,235,0.05)'" onmouseout="this.style.background='transparent'">
-            📅 Future Expenses
+          <button onclick="window.location.href='ExpenseWise%20Main.html'" class="menu-item-btn" style="width:100%; text-align:left; padding:12px; background:transparent; border:none; cursor:pointer; font-size:14px; color:var(--text);">
+            📊 Daily Expenses
           </button>
           <button onclick="switchAccount()" class="switch-account-btn">
             🔄 Switch Account

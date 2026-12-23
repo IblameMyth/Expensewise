@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -22,6 +22,8 @@
   <!-- Unified Services -->
   <script src="js/database-service.js"></script>
   <script src="js/app-service.js"></script>
+  <script src="js/daily-expense-service.js"></script>
+  <script src="js/daily-expense-ui.js"></script>
   
   <!-- Expense Manager Scripts -->
   <script src="expense_manager.js"></script>
@@ -47,24 +49,24 @@
   </script>
 </head>
 
-<body>
+<body class="expense-dashboard">
   <!-- Authentication Container -->
-  <div id="auth-container" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:linear-gradient(135deg, rgba(37,99,235,0.1), rgba(14,165,164,0.1)); backdrop-filter:blur(10px); z-index:9999; justify-content:center; align-items:center;">
-    <div style="background:var(--card); padding:48px; border-radius:16px; box-shadow:var(--shadow); max-width:400px; text-align:center;">
-      <img src="images/logo.png" alt="ExpenseWise" style="width:80px; height:80px; margin-bottom:24px;">
-      <h2 style="margin:0 0 12px 0; color:var(--text);">Welcome to ExpenseWise</h2>
-      <p style="color:var(--muted); margin-bottom:32px;">Sign in to sync your expenses across all devices</p>
+  <div id="auth-container" class="auth-overlay">
+    <div class="auth-card">
+      <img src="images/logo.png" alt="ExpenseWise" class="auth-logo">
+      <h2>Welcome to ExpenseWise</h2>
+      <p>Sign in to sync your expenses across all devices</p>
       
       <!-- Remember Me Checkbox -->
-      <div style="margin-bottom:20px; text-align:left;">
-        <label style="display:flex; align-items:center; gap:8px; color:var(--text); cursor:pointer;">
-          <input type="checkbox" id="rememberMeCheckbox" checked style="width:18px; height:18px; cursor:pointer;">
-          <span style="font-size:14px;">Remember me (Stay signed in)</span>
+      <div class="auth-remember">
+        <label for="rememberMeCheckbox">
+          <input type="checkbox" id="rememberMeCheckbox" checked>
+          <span>Remember me (Stay signed in)</span>
         </label>
-        <p style="font-size:12px; color:var(--muted); margin:6px 0 0 26px;">Uncheck to sign out when you close the browser</p>
+        <p>Uncheck to sign out when you close the browser</p>
       </div>
       
-      <button onclick="handleSignInClick()" style="width:100%; display:flex; align-items:center; justify-content:center; gap:12px; padding:14px 24px; background:#fff; color:#333; border:2px solid #ddd; border-radius:10px; cursor:pointer; font-size:16px; font-weight:600; transition:all 0.3s;">
+      <button class="auth-google-button" onclick="handleSignInClick()">
         <svg width="20" height="20" viewBox="0 0 24 24">
           <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
           <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -77,8 +79,8 @@
       <!-- Recent Accounts Section -->
       <div id="recent-accounts"></div>
       
-      <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--card-border);">
-        <button onclick="continueAsGuest()" style="width:100%; padding:12px; background:transparent; color:var(--muted); border:none; cursor:pointer; font-size:14px;">
+      <div class="auth-guest-actions">
+        <button class="auth-guest-button" onclick="continueAsGuest()">
           Continue as Guest
         </button>
       </div>
@@ -87,97 +89,114 @@
 
   <header>
     <div class="header-center">
-      <img src="images/logo.png" alt="ExpenseWise Logo" class="site-logo">
+      <img src="images/logo.png" alt="" class="site-logo">
       <h1>ExpenseWise</h1>
     </div>
-    <div class="header-buttons">
-      <button onclick="window.location.href='welcome.html'" style="background: var(--accent); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; white-space: nowrap;">🏠 Home</button>
-      <button onclick="window.location.href='expense_manager_system.html'" style="background: var(--primary); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; white-space: nowrap;">📊 Dashboard</button>
-      <button class="theme-toggle" onclick="toggleTheme()" style="white-space: nowrap;">🌙 Dark Mode</button>
-      
-      <!-- User Menu with Hamburger -->
-      <div class="user-menu-container">
-        <button class="user-menu-button" onclick="toggleUserMenu()">☰</button>
-        <div class="user-menu-dropdown" id="userMenuDropdown">
-          <div id="user-info-dropdown"></div>
-        </div>
-      </div>
-    </div>
+    <nav class="header-buttons" aria-label="Main navigation">
+      <a class="dashboard-nav-button" href="welcome.html">Home</a>
+      <a class="dashboard-nav-button" href="expense_manager_system.html" aria-current="page">Dashboard</a>
+      <button class="theme-toggle animated-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark mode">🌙 Dark Mode</button>
+    </nav>
   </header>
 
   <main id="main-content">
-    <h2>
-      <span><a href="categories.html">📁 All Expense Categories</a></span>
-    </h2>
-
-    <h3>Daily Budget</h3>
-    <div class="daily-budget-area">
-      <div class="daily-budget-pane">
-        <form id="dailyBudgetForm">
-          <input type="date" id="budgetDate" required />
-          <input type="number" id="household" placeholder="Household (₹)" oninput="autoCalculateAndSave()" />
-          <input type="number" id="travel" placeholder="Travel (₹)" oninput="autoCalculateAndSave()" />
-          <input type="number" id="misc" placeholder="Miscellaneous (₹)" oninput="autoCalculateAndSave()" />
-          <button type="button" id="addDailyBudgetBtn" class="btn" style="margin-left:8px;">Add Budget</button>
-        </form>
-        <div id="dailySummary"></div>
+    <div class="dashboard-page-heading">
+      <div>
+        <p class="dashboard-eyebrow">YOUR SPENDING, IN ONE PLACE</p>
+        <h2>Daily expenses</h2>
+        <p class="dashboard-intro-copy">Add an expense, organize it your way, and review your month at a glance.</p>
       </div>
+      <button id="toggleCategoryManager" type="button" class="btn" aria-controls="categoryManager" aria-expanded="false">＋ Add Category</button>
     </div>
-    <div style="margin-top:10px; text-align:center; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-      <button onclick="showClearMonthOptions()" style="background: linear-gradient(90deg, #f59e0b, #f97316); padding:10px 14px; border-radius:10px; border:none; color:#fff; cursor:pointer; font-weight: 600;">Clear Monthly Data</button>
-      <button onclick="clearAllData()" style="background: linear-gradient(90deg, #dc2626, #ef4444); padding:10px 14px; border-radius:10px; border:none; color:#fff; cursor:pointer; font-weight: 600;">Clear All Data</button>
+
+    <section id="categoryManager" class="category-manager" hidden>
+      <h3>Manage Your Categories</h3>
+      <form id="categoryForm" class="category-form">
+        <label for="categoryName" class="visually-hidden">New category name</label>
+        <input id="categoryName" type="text" maxlength="40" placeholder="Enter a category name" required />
+        <button type="submit" class="btn">Save Category</button>
+      </form>
+      <p id="categoryMessage" role="status"></p>
+      <div id="categoryList" class="category-list"></div>
+      <p id="emptyCategoryMessage" hidden>No categories yet. Add your first category above.</p>
+    </section>
+
+    <section class="daily-budget-area">
+      <div class="daily-budget-pane">
+        <h3>Add Daily Expense</h3>
+        <p class="section-description">Record an expense and assign it to one of your categories.</p>
+        <form id="dailyExpenseForm">
+          <div class="expense-field">
+            <label for="expenseDate">Date</label>
+            <input type="date" id="expenseDate" required />
+          </div>
+          <div class="expense-field">
+            <label for="expenseCategory">Category</label>
+            <select id="expenseCategory" required>
+              <option value="">Add a category first</option>
+            </select>
+          </div>
+          <div class="expense-field">
+            <label for="expenseAmount">Amount (₹)</label>
+            <input type="number" id="expenseAmount" min="0.01" step="0.01" placeholder="Enter amount" required />
+          </div>
+          <button type="submit" class="btn">Add Expense</button>
+        </form>
+        <p id="dailyExpenseMessage" role="status"></p>
+      </div>
+    </section>
+
+    <section class="daily-budget-pane monthly-summary">
+      <div class="monthly-summary-header">
+        <div>
+          <h3>Monthly Expense Summary</h3>
+          <p class="section-description">A clear view of your spending by month.</p>
+        </div>
+        <label class="month-filter" for="expenseMonth">
+          <span>Select month</span>
+          <input type="month" id="expenseMonth" />
+        </label>
+      </div>
+      <div class="monthly-summary-overview">
+        <div class="monthly-total-card">
+          <span class="summary-label">Total expenses</span>
+          <p class="month-total"><strong>₹<span id="monthExpenseTotal">0.00</span></strong></p>
+        </div>
+        <div class="category-summary">
+          <span class="summary-label">By category</span>
+          <div id="monthCategoryTotals"></div>
+        </div>
+      </div>
+      <p id="completedMonthSummary"></p>
+      <div class="table-container">
+        <table class="expense-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="dailyExpenseRows"></tbody>
+        </table>
+        <p id="emptyExpenseMessage">No expenses recorded for this month.</p>
+      </div>
+    </section>
+
+    <div class="data-management-actions">
+      <button class="clear-data-button" onclick="showClearMonthOptions()">Clear Monthly Data</button>
+      <button class="clear-data-button clear-all-button" onclick="clearAllData()">Clear All Data</button>
     </div>
 
     <!-- Clear Monthly Data Section -->
-    <div id="clearMonthSection" style="display: none; margin-top: 16px; padding: 20px; background: rgba(0, 0, 0, 0.3); border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2);">
-      <h3 style="margin: 0 0 16px 0; text-align: center; color: #f59e0b;">🗑️ Clear Monthly Data</h3>
-      <div style="display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap;">
-        <label for="clearMonthSelector" style="font-weight: 600; font-size: 14px;">Select Month:</label>
-        <input type="month" id="clearMonthSelector" style="padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(0, 0, 0, 0.3); color: white; font-size: 14px; cursor: pointer;" />
-        <button onclick="clearMonthlyData()" style="padding: 8px 16px; border-radius: 8px; background: linear-gradient(90deg, #dc2626, #ef4444); color: white; border: none; cursor: pointer; font-size: 14px; font-weight: 600;">Delete Month Data</button>
-        <button onclick="hideClearMonthOptions()" style="padding: 8px 16px; border-radius: 8px; background: rgba(100, 116, 139, 0.5); color: white; border: none; cursor: pointer; font-size: 14px; font-weight: 600;">Cancel</button>
-      </div>
-    </div>
-
-    <div style="margin-top:10px; text-align:center;">
-      <button id="showBudgetBtn" class="btn" type="button">Show Monthly Budget</button>
-    </div>
-
-    <div class="container-compact" id="budgetSection" style="display:none;">
-      <h2 style="margin:0;">Budget Overview</h2>
-      
-      <!-- Month Selector -->
-      <div style="margin-bottom: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-        <label for="monthSelector" style="font-weight: 600; font-size: 14px;">View Month:</label>
-        <input type="month" id="monthSelector" style="padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(0, 0, 0, 0.3); color: white; font-size: 14px; cursor: pointer; flex: 1; min-width: 150px;" />
-        <button onclick="loadMonthlyBudgetData()" style="padding: 8px 16px; border-radius: 8px; background: linear-gradient(90deg, #3b82f6, #10b981); color: white; border: none; cursor: pointer; font-size: 14px; font-weight: 600;">Load</button>
-      </div>
-      
-      <div class="progress-card">
-        <div class="ring" id="budgetRing">
-          <svg width="120" height="120">
-            <defs>
-              <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#825CFF"/>
-                <stop offset="100%" stop-color="#22d3ee"/>
-              </linearGradient>
-            </defs>
-            <circle class="bg" cx="60" cy="60" r="50"></circle>
-            <circle class="progress" cx="60" cy="60" r="50"
-                    stroke-dasharray="314"
-                    stroke-dashoffset="314"></circle>
-          </svg>
-          <div class="label" id="budgetPercent">0%</div>
-        </div>
-        <div class="budget-meta">
-          <p><strong>Monthly Budget:</strong> ₹<span id="budgetTotal">0</span></p>
-          <p><strong>Spent:</strong> ₹<span id="budgetSpent">0</span></p>
-          <p><strong>Savings:</strong> ₹<span id="budgetSavings">0</span> <span id="savingsPercent" style="color: #10b981; font-size: 12px;">(0%)</span></p>
-          <p id="budgetStatus" style="font-size:12px;">No expenses recorded yet</p>
-        </div>
-      </div>
-      <div class="budget-actions">
-        <button class="btn" id="setBudgetBtn" type="button">Set Monthly Budget</button>
+    <div id="clearMonthSection" class="clear-month-panel">
+      <h3>Clear Monthly Data</h3>
+      <div class="clear-month-controls">
+        <label for="clearMonthSelector">Select month</label>
+        <input type="month" id="clearMonthSelector" />
+        <button class="clear-data-button clear-all-button" onclick="clearMonthlyData()">Delete Month Data</button>
+        <button class="clear-data-button" onclick="hideClearMonthOptions()">Cancel</button>
       </div>
     </div>
 

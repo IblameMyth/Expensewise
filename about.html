@@ -223,88 +223,581 @@
             }
         }
     </style>
+    <style>
+        html,
+        body {
+            background:
+                radial-gradient(ellipse at 10% 0%, rgba(59, 130, 246, 0.18), transparent 38%),
+                radial-gradient(ellipse at 90% 15%, rgba(16, 185, 129, 0.12), transparent 34%),
+                #0b1120 !important;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            color: #f8fafc;
+            background:
+                radial-gradient(ellipse at 10% 0%, rgba(59, 130, 246, 0.18), transparent 38%),
+                radial-gradient(ellipse at 90% 15%, rgba(16, 185, 129, 0.12), transparent 34%),
+                #0b1120;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .about-shell {
+            width: min(100%, 1080px);
+            margin: 0 auto;
+        }
+
+        .about-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 8px 0 28px;
+        }
+
+        .about-brand,
+        .about-nav-actions,
+        .about-hero-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .about-brand {
+            gap: 10px;
+            color: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .about-brand img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+        }
+
+        .about-nav-actions {
+            gap: 10px;
+        }
+
+        .about-nav-link,
+        .about-theme-toggle {
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 15px;
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.6);
+            color: #e2e8f0;
+            font: inherit;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .about-theme-toggle {
+            width: 42px;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .about-hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
+            align-items: center;
+            gap: 48px;
+            padding: clamp(32px, 7vw, 72px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.78));
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
+        }
+
+        .about-eyebrow {
+            margin: 0 0 16px;
+            color: #93c5fd;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .about-hero h1 {
+            max-width: 650px;
+            margin: 0;
+            color: #f8fafc;
+            font-size: clamp(2.5rem, 6vw, 4.25rem);
+            line-height: 1.04;
+            letter-spacing: -0.055em;
+        }
+
+        .about-hero-copy {
+            max-width: 620px;
+            margin: 20px 0 0;
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            line-height: 1.75;
+        }
+
+        .about-hero-actions {
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .about-primary-link,
+        .about-secondary-link {
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 19px;
+            border-radius: 13px;
+            font-size: 0.92rem;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .about-primary-link {
+            background: linear-gradient(110deg, #3b82f6, #10b981);
+            color: white;
+        }
+
+        .about-secondary-link {
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            color: #e2e8f0;
+        }
+
+        .about-highlight {
+            padding: 24px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 20px;
+            background: rgba(2, 6, 23, 0.3);
+        }
+
+        .about-highlight-label {
+            color: #94a3b8;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .about-highlight h2 {
+            margin: 14px 0 8px;
+            color: #f8fafc;
+            font-size: 1.35rem;
+            letter-spacing: -0.03em;
+        }
+
+        .about-highlight p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+
+        .about-highlight-list {
+            display: grid;
+            gap: 12px;
+            margin: 22px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .about-highlight-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #e2e8f0;
+            font-size: 0.88rem;
+        }
+
+        .about-highlight-list li::before {
+            width: 7px;
+            height: 7px;
+            flex: 0 0 7px;
+            border-radius: 50%;
+            background: #34d399;
+            content: "";
+        }
+
+        .about-content-section {
+            margin-top: 58px;
+        }
+
+        .about-section-heading {
+            max-width: 650px;
+            margin-bottom: 24px;
+        }
+
+        .about-section-heading p {
+            margin: 0 0 8px;
+            color: #93c5fd;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .about-section-heading h2 {
+            margin: 0;
+            color: #f8fafc;
+            font-size: clamp(1.7rem, 4vw, 2.3rem);
+            letter-spacing: -0.04em;
+        }
+
+        .about-section-heading span {
+            display: block;
+            margin-top: 10px;
+            color: #94a3b8;
+            font-size: 0.98rem;
+            line-height: 1.65;
+        }
+
+        .about-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .about-feature-card {
+            min-height: 190px;
+            padding: 22px;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 18px;
+            background: rgba(15, 23, 42, 0.68);
+        }
+
+        .about-feature-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.16);
+            color: #93c5fd;
+            font-size: 1.1rem;
+        }
+
+        .about-feature-card h3 {
+            margin: 0 0 9px;
+            color: #f8fafc;
+            font-size: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .about-feature-card p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 0.88rem;
+            line-height: 1.65;
+        }
+
+        .about-data-note {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: start;
+            gap: 18px;
+            margin-top: 58px;
+            padding: 26px;
+            border: 1px solid rgba(16, 185, 129, 0.22);
+            border-radius: 20px;
+            background: rgba(16, 185, 129, 0.07);
+        }
+
+        .about-data-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: rgba(16, 185, 129, 0.14);
+            color: #6ee7b7;
+            font-size: 1.2rem;
+        }
+
+        .about-data-note h2 {
+            margin: 0 0 8px;
+            color: #f8fafc;
+            font-size: 1.15rem;
+        }
+
+        .about-data-note p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .about-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-top: 48px;
+            padding: 22px 0 8px;
+            border-top: 1px solid rgba(148, 163, 184, 0.18);
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .about-footer-links {
+            display: flex;
+            gap: 18px;
+        }
+
+        .about-footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .about-nav-link:focus-visible,
+        .about-theme-toggle:focus-visible,
+        .about-primary-link:focus-visible,
+        .about-secondary-link:focus-visible,
+        .about-footer a:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 3px;
+        }
+
+        [data-theme="light"] body {
+            color: #0f172a;
+            background:
+                radial-gradient(ellipse at 10% 0%, rgba(59, 130, 246, 0.12), transparent 38%),
+                radial-gradient(ellipse at 90% 15%, rgba(16, 185, 129, 0.1), transparent 34%),
+                #f8fafc;
+        }
+
+        html[data-theme="light"],
+        html[data-theme="light"] body {
+            background:
+                radial-gradient(ellipse at 10% 0%, rgba(59, 130, 246, 0.12), transparent 38%),
+                radial-gradient(ellipse at 90% 15%, rgba(16, 185, 129, 0.1), transparent 34%),
+                #f8fafc !important;
+        }
+
+        [data-theme="light"] .about-hero,
+        [data-theme="light"] .about-feature-card {
+            border-color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.88);
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.06);
+        }
+
+        [data-theme="light"] .about-hero h1,
+        [data-theme="light"] .about-highlight h2,
+        [data-theme="light"] .about-section-heading h2,
+        [data-theme="light"] .about-feature-card h3,
+        [data-theme="light"] .about-data-note h2 {
+            color: #0f172a;
+        }
+
+        [data-theme="light"] .about-hero-copy,
+        [data-theme="light"] .about-highlight p,
+        [data-theme="light"] .about-highlight-list li,
+        [data-theme="light"] .about-section-heading span,
+        [data-theme="light"] .about-feature-card p,
+        [data-theme="light"] .about-data-note p {
+            color: #475569;
+        }
+
+        [data-theme="light"] .about-highlight,
+        [data-theme="light"] .about-nav-link,
+        [data-theme="light"] .about-theme-toggle {
+            border-color: #e2e8f0;
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        [data-theme="light"] .about-secondary-link,
+        [data-theme="light"] .about-footer a {
+            border-color: #cbd5e1;
+            color: #334155;
+        }
+
+        [data-theme="light"] .about-data-note {
+            border-color: #a7f3d0;
+            background: rgba(16, 185, 129, 0.06);
+        }
+
+        [data-theme="light"] .about-footer {
+            border-color: #e2e8f0;
+            color: #64748b;
+        }
+
+        @media (max-width: 860px) {
+            .about-hero {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-feature-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 14px;
+            }
+
+            .about-nav {
+                padding-bottom: 18px;
+            }
+
+            .about-nav-link {
+                padding: 0 11px;
+                font-size: 0.82rem;
+            }
+
+            .about-hero {
+                padding: 28px 22px;
+                border-radius: 22px;
+            }
+
+            .about-hero h1 {
+                font-size: clamp(2.3rem, 13vw, 3.2rem);
+            }
+
+            .about-feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-feature-card {
+                min-height: 0;
+            }
+
+            .about-content-section,
+            .about-data-note {
+                margin-top: 42px;
+            }
+
+            .about-data-note {
+                padding: 20px;
+            }
+
+            .about-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
 <body>
-    <button class="theme-toggle" onclick="toggleTheme()">🌓 Toggle Theme</button>
-
-    <div class="about-container">
-        <div class="about-header">
-            <h1>📊 About ExpenseWise</h1>
-            <p>Your Personal Finance Management Solution</p>
-        </div>
-
-        <div class="about-section">
-            <h2>🎯 Our Mission</h2>
-            <p>
-                ExpenseWise is designed to help individuals take control of their finances through 
-                smart expense tracking and budget management. We believe that financial awareness 
-                leads to financial freedom, and our goal is to make expense management simple, 
-                intuitive, and accessible to everyone.
-            </p>
-        </div>
-
-        <div class="about-section">
-            <h2>✨ Key Features</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <h3>📁 Category Management</h3>
-                    <p>Track expenses across Household, Travel, Entertainment, EMI, Vacation, and Future Expenses</p>
-                </div>
-                <div class="feature-card">
-                    <h3>💰 Budget Tracking</h3>
-                    <p>Set monthly budgets and monitor spending in real-time</p>
-                </div>
-                <div class="feature-card">
-                    <h3>🔒 Secure Data</h3>
-                    <p>Firebase integration ensures your data is safe and accessible anywhere</p>
-                </div>
-                <div class="feature-card">
-                    <h3>🌓 Dark/Light Mode</h3>
-                    <p>Switch between themes for comfortable viewing anytime</p>
-                </div>
-                <div class="feature-card">
-                    <h3>📊 Visual Insights</h3>
-                    <p>Clear charts and tables to understand your spending patterns</p>
-                </div>
-                <div class="feature-card">
-                    <h3>🔄 Real-time Sync</h3>
-                    <p>Access your data across devices with Google sign-in</p>
-                </div>
-                <div class="feature-card">
-                    <h3>💎 Savings Tracker</h3>
-                    <p>Monitor your monthly savings with percentage calculations and budget-to-savings ratio</p>
-                </div>
+    <div class="about-shell">
+        <nav class="about-nav" aria-label="Main navigation">
+            <a class="about-brand" href="welcome.html">
+                <img src="images/logo.png" alt="">
+                <span>ExpenseWise</span>
+            </a>
+            <div class="about-nav-actions">
+                <a class="about-nav-link" href="ExpenseWise%20Main.html">Dashboard</a>
+                <button class="about-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark mode">🌓</button>
             </div>
-        </div>
+        </nav>
 
-        <div class="about-section">
-            <h2>👨‍💻 Developer</h2>
-            <p>
-                Developed with ❤️ by a passionate developer committed to creating useful financial tools. 
-                This project is continuously evolving with new features and improvements based on user feedback.
-            </p>
-        </div>
+        <main>
+            <section class="about-hero">
+                <div>
+                    <p class="about-eyebrow">Personal finance, made practical</p>
+                    <h1>Know where your money goes.</h1>
+                    <p class="about-hero-copy">
+                        ExpenseWise makes it easy to record everyday spending, organize it your way,
+                        and understand each month at a glance.
+                    </p>
+                    <div class="about-hero-actions">
+                        <a class="about-primary-link" href="ExpenseWise%20Main.html">Open your dashboard</a>
+                        <a class="about-secondary-link" href="#how-it-works">How it works</a>
+                    </div>
+                </div>
+                <aside class="about-highlight">
+                    <span class="about-highlight-label">A simple routine</span>
+                    <h2>Small entries. Better clarity.</h2>
+                    <p>Keep your spending notes together without a complicated setup or preset budgets.</p>
+                    <ul class="about-highlight-list">
+                        <li>Add an expense with its date</li>
+                        <li>Choose a category you created</li>
+                        <li>Review totals whenever you need</li>
+                    </ul>
+                </aside>
+            </section>
 
-        <div style="text-align: center;">
-            <a href="welcome.html" class="back-btn">← Back to Home</a>
-        </div>
+            <section class="about-content-section" id="how-it-works">
+                <div class="about-section-heading">
+                    <p>Made for everyday use</p>
+                    <h2>Your spending, organized around you.</h2>
+                    <span>Everything you need to keep a useful record of daily expenses, without getting in the way.</span>
+                </div>
+                <div class="about-feature-grid">
+                    <article class="about-feature-card">
+                        <span class="about-feature-icon" aria-hidden="true">＋</span>
+                        <h3>Log expenses quickly</h3>
+                        <p>Choose a date, pick a category, enter an amount, and save your daily expense.</p>
+                    </article>
+                    <article class="about-feature-card">
+                        <span class="about-feature-icon" aria-hidden="true">▦</span>
+                        <h3>Create your categories</h3>
+                        <p>Add the categories that fit your life and keep your expense list personal.</p>
+                    </article>
+                    <article class="about-feature-card">
+                        <span class="about-feature-icon" aria-hidden="true">↗</span>
+                        <h3>Review monthly totals</h3>
+                        <p>See your month’s total, category breakdown, and the previous completed month.</p>
+                    </article>
+                    <article class="about-feature-card">
+                        <span class="about-feature-icon" aria-hidden="true">◐</span>
+                        <h3>Choose your view</h3>
+                        <p>Switch between light and dark themes for a comfortable experience.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="about-data-note" aria-labelledby="about-data-heading">
+                <span class="about-data-icon" aria-hidden="true">⌑</span>
+                <div>
+                    <h2 id="about-data-heading">Your data stays tied to your account</h2>
+                    <p>
+                        When you sign in with Google, ExpenseWise organizes your expenses and categories
+                        under your account. Guest-mode data is kept in this browser. Access for signed-in
+                        data is intended to be restricted by Firebase rules to the matching account.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="about-footer">
+            <span>ExpenseWise · A clearer view of everyday spending.</span>
+            <nav class="about-footer-links" aria-label="Footer navigation">
+                <a href="ExpenseWise%20Main.html">Dashboard</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </footer>
     </div>
 
     <script>
-        // Theme Management
-        function initTheme() {
-            const savedTheme = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', savedTheme);
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            const button = document.querySelector('.about-theme-toggle');
+            if (button) {
+                button.textContent = theme === 'dark' ? '☀️' : '🌙';
+                button.setAttribute('aria-pressed', String(theme === 'dark'));
+                button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+            }
         }
 
         function toggleTheme() {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
         }
 
-        window.addEventListener('load', initTheme);
+        window.addEventListener('DOMContentLoaded', () => {
+            setTheme(localStorage.getItem('theme') || 'light');
+        });
     </script>
 </body>
 </html>

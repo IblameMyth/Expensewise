@@ -18,6 +18,7 @@ const ThemeManager = {
     const current = document.documentElement.getAttribute('data-theme');
     if (btn) {
       btn.textContent = current === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+      btn.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
     }
   },
 
