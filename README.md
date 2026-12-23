@@ -69,7 +69,8 @@ ExpenseWise/
 ├── 📁 js/                       # Core JavaScript modules
 ├── 📁 pages/                    # Sub-pages & secondary views
 ├── 📄 ExpenseWise Main.html     # Main dashboard interface
-├── 📄 FIREBASE_SECURITY_RULES.json # Firestore/Realtime DB security definitions
+├── 📄 FIREBASE_SECURITY_RULES.json # Realtime Database security rules
+├── 📄 firestore.rules              # Firestore security rules
 ├── 📄 about.html                 # About section page
 ├── 📄 contact.html               # User support/contact page
 ├── 📄 expense_manager.css        # Specific styling rules for manager modules
@@ -84,6 +85,8 @@ ExpenseWise/
 
 ```
 
-Daily expenses and user-defined categories are stored in the signed-in user's
-Firebase Realtime Database branch (`users/{uid}`); guest data stays local to the
-browser. Database rules restrict each branch to its matching authenticated UID.
+Daily expenses and user-defined categories are stored in Firestore under
+`users/{uid}/dailyExpenses` and `users/{uid}/dailyCategories`; guest data stays
+local to the browser. The rules in `firestore.rules` restrict reads and writes
+to the authenticated user's UID. Publish them in Firebase Console under
+Firestore Database > Rules.

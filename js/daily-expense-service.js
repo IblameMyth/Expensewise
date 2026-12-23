@@ -1,12 +1,12 @@
-// Signed-in users use their private Firebase branch; guests use local storage.
+// Signed-in users use their private Firestore collections; guests use local storage.
 window.DailyExpenseService = {
   getStorageContext() {
     const user = window.firebaseAuth && window.firebaseAuth.currentUser;
     if (user && user.uid && !user.uid.startsWith('guest_')) {
-      if (!window.firebaseDB) {
-        throw new Error('Firebase is unavailable for this signed-in account.');
+      if (!window.firebaseFirestore) {
+        throw new Error('Firestore is unavailable for this signed-in account.');
       }
-      return { userId: user.uid, database: window.firebaseDB };
+      return { userId: user.uid, firestore: window.firebaseFirestore };
     }
 
     let guestId = localStorage.getItem('guestUserId');
@@ -14,15 +14,27 @@ window.DailyExpenseService = {
       guestId = `guest_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`;
       localStorage.setItem('guestUserId', guestId);
     }
-    return { userId: guestId, database: null };
+    return { userId: guestId, firestore: null };
   },
 
-  getCategoryRef(database, userId) {
-    return database.ref(`users/${userId}/dailyCategories`);
+  getCategoryCollection(firestore, userId) {
+    return firestore.collection('users').doc(userId).collection('dailyCategories');
   },
 
-  getExpenseRef(database, userId) {
-    return database.ref(`users/${userId}/dailyExpenses`);
+  getExpenseCollection(firestore, userId) {
+    return firestore.collection('users').doc(userId).collection('dailyExpenses');
+  },
+
+  async deleteInBatches(query, firestore) {
+    while (true) {
+      const snapshot = await query.limit(500).get();
+      if (snapshot.empty) return;
+
+      const batch = firestore.batch();
+      snapshot.docs.forEach(document => batch.delete(document.ref));
+      await batch.commit();
+      if (snapshot.size < 500) return;
+    }
   },
 
   getLocalCategoriesKey(userId) {
@@ -50,10 +62,13 @@ window.DailyExpenseService = {
   },
 
   async getCategories() {
-    const { userId, database } = this.getStorageContext();
-    if (database) {
-      const snapshot = await this.getCategoryRef(database, userId).once('value');
-      return this.normalizeCategories(snapshot.val());
+    const { userId, firestore } = this.getStorageContext();
+    if (firestore) {
+      const snapshot = await this.getCategoryCollection(firestore, userId).get();
+      return this.normalizeCategories(snapshot.docs.map(document => ({
+        id: document.id,
+        name: document.data().name
+      })));
     }
 
     const stored = localStorage.getItem(this.getLocalCategoriesKey(userId));
@@ -74,10 +89,10 @@ window.DailyExpenseService = {
       throw new Error('That category already exists.');
     }
 
-    const { userId, database } = this.getStorageContext();
-    if (database) {
-      const categoryRef = this.getCategoryRef(database, userId).push();
-      await categoryRef.set(categoryName);
+    const { userId, firestore } = this.getStorageContext();
+    if (firestore) {
+      const categoryRef = this.getCategoryCollection(firestore, userId).doc();
+      await categoryRef.set({ name: categoryName });
     } else {
       categories.push({
         id: `category-${Date.now()}-${Math.random().toString(36).slice(2)}`,
@@ -89,9 +104,9 @@ window.DailyExpenseService = {
   },
 
   async removeCategory(id) {
-    const { userId, database } = this.getStorageContext();
-    if (database) {
-      await this.getCategoryRef(database, userId).child(id).remove();
+    const { userId, firestore } = this.getStorageContext();
+    if (firestore) {
+      await this.getCategoryCollection(firestore, userId).doc(id).delete();
       return this.getCategories();
     }
 
@@ -102,7 +117,9 @@ window.DailyExpenseService = {
 
   normalizeExpenses(value) {
     if (!value) return [];
-    const entries = Array.isArray(value) ? value.map((expense, index) => [String(index), expense]) : Object.entries(value);
+    const entries = Array.isArray(value)
+      ? value.map((expense, index) => [typeof expense.id === 'string' ? expense.id : String(index), expense])
+      : Object.entries(value);
     return entries
       .filter(([, expense]) =>
         expense &&
@@ -117,10 +134,13 @@ window.DailyExpenseService = {
   },
 
   async getExpenses() {
-    const { userId, database } = this.getStorageContext();
-    if (database) {
-      const snapshot = await this.getExpenseRef(database, userId).once('value');
-      return this.normalizeExpenses(snapshot.val());
+    const { userId, firestore } = this.getStorageContext();
+    if (firestore) {
+      const snapshot = await this.getExpenseCollection(firestore, userId).get();
+      return this.normalizeExpenses(snapshot.docs.map(document => ({
+        ...document.data(),
+        id: document.id
+      })));
     }
 
     const stored = localStorage.getItem(this.getLocalExpensesKey(userId));
@@ -145,9 +165,13 @@ window.DailyExpenseService = {
       throw new Error('Enter a valid date, category, and amount greater than zero.');
     }
 
-    const { userId, database } = this.getStorageContext();
-    if (database) {
-      await this.getExpenseRef(database, userId).child(expense.id).set(expense);
+    const { userId, firestore } = this.getStorageContext();
+    if (firestore) {
+      await this.getExpenseCollection(firestore, userId).doc(expense.id).set({
+        date: expense.date,
+        category: expense.category,
+        amount: Number(expense.amount)
+      });
       return this.getExpenses();
     }
 
@@ -158,9 +182,9 @@ window.DailyExpenseService = {
   },
 
   async removeExpense(id) {
-    const { userId, database } = this.getStorageContext();
-    if (database) {
-      await this.getExpenseRef(database, userId).child(id).remove();
+    const { userId, firestore } = this.getStorageContext();
+    if (firestore) {
+      await this.getExpenseCollection(firestore, userId).doc(id).delete();
       return this.getExpenses();
     }
 
@@ -174,18 +198,19 @@ window.DailyExpenseService = {
       throw new Error('Select a valid month to clear.');
     }
 
-    const { userId, database } = this.getStorageContext();
-    if (database) {
-      const ref = this.getExpenseRef(database, userId);
-      const snapshot = await ref.once('value');
-      const deletions = [];
-      snapshot.forEach(child => {
-        const expense = child.val();
-        if (expense && typeof expense.date === 'string' && expense.date.startsWith(month)) {
-          deletions.push(child.ref.remove());
-        }
-      });
-      await Promise.all(deletions);
+    const { userId, firestore } = this.getStorageContext();
+    if (firestore) {
+      const [year, monthNumber] = month.split('-').map(Number);
+      if (monthNumber < 1 || monthNumber > 12) {
+        throw new Error('Select a valid month to clear.');
+      }
+      const nextYear = monthNumber === 12 ? year + 1 : year;
+      const nextMonthNumber = monthNumber === 12 ? 1 : monthNumber + 1;
+      const nextMonth = `${String(nextYear).padStart(4, '0')}-${String(nextMonthNumber).padStart(2, '0')}-01`;
+      const query = this.getExpenseCollection(firestore, userId)
+        .where('date', '>=', `${month}-01`)
+        .where('date', '<', nextMonth);
+      await this.deleteInBatches(query, firestore);
       return this.getExpenses();
     }
 
@@ -195,11 +220,14 @@ window.DailyExpenseService = {
   },
 
   async clearAll() {
-    const { userId, database } = this.getStorageContext();
-    if (database) {
-      const categories = this.getCategoryRef(database, userId).remove();
-      const expenses = this.getExpenseRef(database, userId).remove();
-      await Promise.all([categories, expenses]);
+    const { userId, firestore } = this.getStorageContext();
+    if (firestore) {
+      const categories = this.getCategoryCollection(firestore, userId);
+      const expenses = this.getExpenseCollection(firestore, userId);
+      await Promise.all([
+        this.deleteInBatches(categories, firestore),
+        this.deleteInBatches(expenses, firestore)
+      ]);
       return true;
     }
 

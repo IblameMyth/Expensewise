@@ -12,10 +12,11 @@ const firebaseConfig = {
 
 
 // Initialize Firebase
-let app, db, auth;
+let app, db, firestoreDB, auth;
 try {
   app = firebase.initializeApp(firebaseConfig);
   db = firebase.database();
+  firestoreDB = firebase.firestore();
   auth = firebase.auth();
   
   // Default to LOCAL persistence (keep user signed in across browser sessions)
@@ -309,6 +310,7 @@ function getOrCreateUserId() {
 // Export Firebase instances
 window.firebaseApp = app;
 window.firebaseDB = db;
+window.firebaseFirestore = firestoreDB;
 window.firebaseAuth = auth;
 window.getOrCreateUserId = getOrCreateUserId;
 window.initFirebaseAuth = initFirebaseAuth;

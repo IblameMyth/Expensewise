@@ -5,7 +5,7 @@
   "main": "index.html",
   "scripts": {
     "start": "Open with Live Server",
-    "build": "No build required - Pure frontend",
+    "build": "echo Static site - no build required",
     "deploy": "Deploy to Firebase hosting"
   },
   "keywords": [
