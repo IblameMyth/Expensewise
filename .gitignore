@@ -58,3 +58,5 @@ coverage/
 # Local development
 local.json
 secrets.json
+.vercel
+.env*

@@ -33,6 +33,7 @@
   <!-- Expense Manager Scripts -->
   <script src="expense_manager.js"></script>
   <script src="js/pwa-install.js" defer></script>
+  <script src="js/mobile-dashboard-nav.js" defer></script>
   
   <!-- Remember Me Handler -->
   <script>
@@ -101,16 +102,16 @@
     <nav class="header-buttons" aria-label="Main navigation">
       <a class="dashboard-nav-button" href="welcome.html">Home</a>
       <a class="dashboard-nav-button" href="expense_manager_system.html" aria-current="page">Dashboard</a>
-      <button id="installAppButton" class="dashboard-nav-button install-app-button" type="button">Install app</button>
+      <button id="installAppButton" class="dashboard-nav-button install-app-button" type="button" aria-label="Install app">Install app</button>
       <button class="theme-toggle animated-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark mode">🌙 Dark Mode</button>
     </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" data-mobile-tab="overview">
     <div class="dashboard-page-heading">
       <div>
         <p class="dashboard-eyebrow">YOUR SPENDING, IN ONE PLACE</p>
-        <h2>Daily expenses</h2>
+        <h2 id="mobile-page-title">Daily expenses</h2>
         <p class="dashboard-intro-copy">Add an expense, organize it your way, and review your month at a glance.</p>
       </div>
       <div class="dashboard-page-actions">
@@ -216,6 +217,29 @@
     </div>
 
   </main>
+
+  <nav class="mobile-app-nav" aria-label="Mobile navigation">
+    <a href="welcome.html">
+      <span class="mobile-app-nav-icon" aria-hidden="true">⌂</span>
+      <span>Home</span>
+    </a>
+    <button type="button" data-mobile-tab="overview" aria-pressed="true">
+      <span class="mobile-app-nav-icon" aria-hidden="true">▦</span>
+      <span>Overview</span>
+    </button>
+    <button type="button" data-mobile-tab="add" aria-pressed="false">
+      <span class="mobile-app-nav-icon" aria-hidden="true">＋</span>
+      <span>Add</span>
+    </button>
+    <button type="button" data-mobile-tab="history" aria-pressed="false">
+      <span class="mobile-app-nav-icon" aria-hidden="true">↻</span>
+      <span>History</span>
+    </button>
+    <button type="button" data-mobile-tab="categories" aria-pressed="false">
+      <span class="mobile-app-nav-icon" aria-hidden="true">⋯</span>
+      <span>More</span>
+    </button>
+  </nav>
 
   <footer>
     Beware of little expenses . A small leak will sink a great ship . Thank You for Choosing Us<br>

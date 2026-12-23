@@ -2446,19 +2446,197 @@ html[data-theme="light"].expense-dashboard-document {
 
 @media (max-width: 480px) {
   body.expense-dashboard {
-    padding: 12px;
+    padding: 12px 12px calc(88px + env(safe-area-inset-bottom));
+  }
+
+  body.expense-dashboard header {
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+  }
+
+  body.expense-dashboard .header-center {
+    width: auto;
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  body.expense-dashboard .site-logo {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+  }
+
+  body.expense-dashboard header h1 {
+    font-size: 1rem;
+    white-space: nowrap;
   }
 
   body.expense-dashboard .header-buttons {
-    flex-wrap: wrap;
+    width: auto;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  body.expense-dashboard .header-buttons > a {
+    display: none;
   }
 
   body.expense-dashboard .dashboard-nav-button,
   body.expense-dashboard .header-buttons .theme-toggle {
     min-width: 0;
-    flex: 1 1 30%;
+    min-height: 40px;
+    flex: 0 0 auto;
+    padding: 0 10px;
+    font-size: 0.76rem;
+  }
+
+  body.expense-dashboard .header-buttons > .install-app-button {
+    width: 40px !important;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+  }
+
+  body.expense-dashboard .header-buttons > .install-app-button::before {
+    content: "↓";
+    font-size: 1rem;
+  }
+
+  body.expense-dashboard .header-buttons .theme-toggle {
+    width: 40px !important;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    margin: 0 !important;
+    padding: 0;
+    font-size: 0;
+  }
+
+  body.expense-dashboard .header-buttons .theme-toggle::before {
+    content: "◐";
+    font-size: 1.15rem;
+  }
+
+  body.expense-dashboard #main-content {
+    padding: 20px 16px;
+    border-radius: 22px;
+  }
+
+  .dashboard-page-heading {
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .dashboard-eyebrow {
+    font-size: 0.66rem;
+    line-height: 1.5;
+  }
+
+  #main-content .dashboard-page-heading h2 {
+    font-size: clamp(1.65rem, 8vw, 2rem);
+  }
+
+  .dashboard-intro-copy {
+    display: none;
+  }
+
+  #main-content[data-mobile-tab="overview"] .dashboard-page-actions,
+  #main-content[data-mobile-tab="add"] .dashboard-page-actions,
+  #main-content[data-mobile-tab="history"] .dashboard-page-actions {
+    display: none;
+  }
+
+  #main-content[data-mobile-tab="overview"] > .daily-budget-area,
+  #main-content[data-mobile-tab="overview"] > #categoryManager,
+  #main-content[data-mobile-tab="overview"] > #allCategories,
+  #main-content[data-mobile-tab="overview"] > .data-management-actions,
+  #main-content[data-mobile-tab="overview"] > #clearMonthSection,
+  #main-content[data-mobile-tab="add"] > .monthly-summary,
+  #main-content[data-mobile-tab="add"] > #categoryManager,
+  #main-content[data-mobile-tab="add"] > #allCategories,
+  #main-content[data-mobile-tab="add"] > .data-management-actions,
+  #main-content[data-mobile-tab="add"] > #clearMonthSection,
+  #main-content[data-mobile-tab="history"] > .daily-budget-area,
+  #main-content[data-mobile-tab="history"] > #categoryManager,
+  #main-content[data-mobile-tab="history"] > #allCategories,
+  #main-content[data-mobile-tab="categories"] > .daily-budget-area,
+  #main-content[data-mobile-tab="categories"] > .monthly-summary,
+  #main-content[data-mobile-tab="categories"] > .data-management-actions,
+  #main-content[data-mobile-tab="categories"] > #clearMonthSection {
+    display: none !important;
+  }
+
+  #main-content[data-mobile-tab="overview"] .monthly-summary .table-container,
+  #main-content[data-mobile-tab="overview"] .monthly-summary #completedMonthSummary {
+    display: none;
+  }
+
+  #main-content[data-mobile-tab="overview"] .monthly-summary {
+    margin-top: 0;
+  }
+
+  #main-content[data-mobile-tab="overview"] .monthly-summary-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  #main-content[data-mobile-tab="overview"] .monthly-summary-header .section-description,
+  #main-content[data-mobile-tab="overview"] .month-filter span {
+    display: none;
+  }
+
+  #main-content[data-mobile-tab="overview"] .monthly-summary-header h3 {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  #main-content[data-mobile-tab="overview"] .month-filter {
+    min-width: 0;
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  #main-content[data-mobile-tab="overview"] .month-filter input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
     padding: 0 8px;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
+  }
+
+  #main-content[data-mobile-tab="overview"] .monthly-summary-overview {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 8px;
+  }
+
+  #main-content[data-mobile-tab="overview"] .monthly-total-card,
+  #main-content[data-mobile-tab="overview"] .category-summary {
+    padding: 12px;
+  }
+
+  #main-content[data-mobile-tab="overview"] .summary-label {
+    margin-bottom: 8px;
+    font-size: 0.66rem;
+  }
+
+  #main-content[data-mobile-tab="overview"] .month-total strong {
+    font-size: clamp(1.25rem, 6vw, 1.7rem);
+  }
+
+  #main-content[data-mobile-tab="overview"] #monthCategoryTotals p {
+    padding: 6px 8px;
+    font-size: 0.75rem;
   }
 
   #main-content > .dashboard-page-heading,
@@ -2467,14 +2645,158 @@ html[data-theme="light"].expense-dashboard-document {
   }
 
   .dashboard-page-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
+    gap: 8px;
+  }
+
+  #main-content[data-mobile-tab="categories"] .dashboard-page-actions {
+    display: grid;
   }
 
   .dashboard-page-actions .btn {
-    flex: 1 1 45%;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    margin: 0;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    white-space: normal;
+  }
+
+  .daily-budget-pane,
+  #categoryManager,
+  #allCategories,
+  #clearMonthSection {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  #dailyExpenseForm {
+    gap: 12px;
+  }
+
+  #dailyExpenseForm > .btn {
+    width: 100%;
+    min-height: 50px;
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  .monthly-summary {
+    margin-top: 14px;
+  }
+
+  .monthly-total-card,
+  .category-summary {
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .monthly-summary .expense-table tbody tr {
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .monthly-summary .expense-table tbody td {
+    min-height: 38px;
+    padding: 8px 4px;
+    font-size: 0.84rem;
+  }
+
+  .monthly-summary .expense-table tbody td::before {
+    color: var(--muted);
+  }
+
+  .data-management-actions {
+    gap: 8px;
+    margin: 14px 0 0;
+  }
+
+  .data-management-actions .clear-data-button {
+    min-height: 46px;
+    margin: 0;
+    font-size: 0.8rem;
+  }
+
+  .mobile-app-nav {
+    position: fixed;
+    right: 12px;
+    bottom: 0;
+    left: 12px;
+    z-index: 1000;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-bottom: 0;
+    border-radius: 18px 18px 0 0;
+    background: rgba(15, 23, 42, 0.94);
+    box-shadow: 0 -8px 28px rgba(2, 6, 23, 0.16);
+    backdrop-filter: blur(18px);
+  }
+
+  .mobile-app-nav a,
+  .mobile-app-nav button {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 12px;
+    background: transparent;
+    color: #94a3b8;
+    font: inherit;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-app-nav button[aria-pressed="true"] {
+    background: rgba(59, 130, 246, 0.14);
+    color: #93c5fd;
+  }
+
+  .mobile-app-nav-icon {
+    font-size: 1.2rem;
+    line-height: 1.1;
+  }
+
+  [data-theme="light"] .mobile-app-nav {
+    border-color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.08);
+  }
+
+  [data-theme="light"] .mobile-app-nav a,
+  [data-theme="light"] .mobile-app-nav button {
+    color: #64748b;
+  }
+
+  [data-theme="light"] .mobile-app-nav button[aria-pressed="true"] {
+    background: #eff6ff;
+    color: #2563eb;
+  }
+
+  .mobile-app-nav a:focus-visible,
+  .mobile-app-nav button:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: -3px;
   }
 
   #auth-container .auth-card {
     padding: 26px 20px;
+  }
+}
+
+@media (min-width: 481px) {
+  .mobile-app-nav {
+    display: none;
   }
 }
