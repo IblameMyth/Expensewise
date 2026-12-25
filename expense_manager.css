@@ -2755,6 +2755,7 @@ html[data-theme="light"].expense-dashboard-document {
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
+    text-align: center;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -2792,6 +2793,26 @@ html[data-theme="light"].expense-dashboard-document {
 
   #auth-container .auth-card {
     padding: 26px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mobile-app-nav a,
+  .mobile-app-nav button {
+    min-width: 0;
+    padding: 4px 2px;
+    white-space: normal !important;
+    line-height: 1.15;
+  }
+
+  .mobile-app-nav a[aria-current="page"] {
+    background: rgba(59, 130, 246, 0.14);
+    color: #93c5fd;
+  }
+
+  [data-theme="light"] .mobile-app-nav a[aria-current="page"] {
+    background: #eff6ff;
+    color: #2563eb;
   }
 }
 
