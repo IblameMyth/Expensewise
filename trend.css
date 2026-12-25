@@ -1,0 +1,27 @@
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;500;700&display=swap");
+/* Trend layer. Remove the trend.css and trend.js tags to undo. */
+.tr-meteors{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.tr-meteors i{position:absolute;top:-10px;width:2px;height:2px;border-radius:9px;background:var(--t1);rotate:35deg;animation:tr-fall linear infinite}
+.tr-meteors i::after{content:"";position:absolute;bottom:0;width:1px;height:70px;background:linear-gradient(transparent,var(--t1))}
+@keyframes tr-fall{from{translate:0 0;opacity:1}to{translate:-420px 600px;opacity:0}}
+@keyframes tr-move{to{transform:translateX(-50%)}}
+@keyframes tr-shine{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.tr-meteors{display:none}}
+body{--t1:#8b5cf6;font-family:Outfit,sans-serif!important}
+body :is(h1,h2,h3){font-family:Unbounded,sans-serif!important;letter-spacing:-.04em}
+body .welcome-hero{position:relative;display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:36px;padding-top:60px}
+body .welcome-hero>*{position:relative;z-index:1}
+body .welcome-hero h1{font-size:clamp(2.3rem,8vw,5.6rem)!important;max-width:14ch;margin-inline:auto}
+body .welcome-hero-copy{margin-inline:auto}
+body .welcome-hero-actions{justify-content:center}
+body .welcome-auth-panel{width:min(520px,100%);border-radius:32px!important;box-shadow:0 30px 80px #7c3aed66}
+body .welcome-button,body :is(.btn,.welcome-auth-button,.dashboard-nav-button){border-radius:99px!important}
+body .welcome-button-primary,body .btn{background-image:linear-gradient(110deg,#7c3aed 40%,#a78bfa 50%,#7c3aed 60%)!important;background-size:200% 100%!important;color:#fff!important;animation:tr-shine 3.5s linear infinite}
+body :is(.about-feature-card,.contact-method-card,.daily-budget-pane,.category-manager,.clear-month-panel,.auth-card,.table-container){border-radius:30px!important;border:1px solid #8b5cf655!important;box-shadow:0 18px 46px #7c3aed26;transition:translate .25s,box-shadow .25s}
+body :is(.about-feature-grid,.contact-method-grid){gap:18px}
+body .about-feature-card:first-child{grid-column:1/-1}
+body .expense-dashboard-document input,body.expense-dashboard :is(input,select){border-radius:16px!important}
+body .expense-table tbody tr:hover{background:#8b5cf61f}
+body :is(.welcome-mobile-nav,.mobile-app-nav){left:14px!important;right:14px!important;bottom:12px!important;width:auto!important;border-radius:99px!important;backdrop-filter:blur(18px);box-shadow:0 12px 34px #0006}
+body .welcome-auth-panel h2{color:#fff!important;-webkit-text-fill-color:#fff!important}
+body :is(.about-feature-card,.contact-method-card):hover{translate:0 -6px;box-shadow:0 24px 50px #7c3aed40}

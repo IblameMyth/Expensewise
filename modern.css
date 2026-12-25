@@ -13,8 +13,6 @@ body .contact-hero, body .contact-method-card, body .contact-support-note {
   background: var(--m-card) !important; border: 1px solid var(--m-line) !important; border-radius: 24px !important;
   box-shadow: 0 20px 50px rgba(2,6,23,.14) !important; backdrop-filter: blur(16px);
 }
-body .monthly-total-card { background: var(--m-grad) !important; border: 0 !important; border-radius: 20px !important; }
-body .monthly-total-card, body .monthly-total-card * { color: #fff !important; }
 
 /* Top bars */
 body .about-nav, body .contact-nav { padding: 10px 14px; border: 1px solid var(--m-line); border-radius: 24px; background: var(--m-card); backdrop-filter: blur(16px); }
@@ -29,7 +27,7 @@ body input:focus-visible, body select:focus-visible, body button:focus-visible, 
 
 /* Lists, tables, phone bar */
 body .table-container { border-radius: 18px; overflow-x: auto; }
-body .about-feature-icon, body .contact-method-icon { border-radius: 16px; background: var(--m-grad); color: #fff; }
+body .about-feature-icon, body .contact-method-icon { border-radius: 16px; background: var(--m-grad); }
 @media (max-width: 480px) {
   body .mobile-app-nav, body .welcome-mobile-nav { left: 10px; right: 10px; bottom: 8px; border-radius: 24px; border: 1px solid var(--m-line); }
 }
@@ -73,20 +71,12 @@ html body, html body button, html body input, html body select { font-family: "O
 
 body .welcome-hero h1, body .about-hero h1, body .contact-hero h1 { background-image: linear-gradient(100deg,#8b5cf6,#3b82f6 55%,#0891b2); font-size: clamp(3rem,11vw,5.5rem) !important; line-height: 1 !important; }
 
-/* Solid gradient feature panels */
-body .welcome-auth-panel, body .about-highlight, body .contact-support-note, body .daily-budget-pane.monthly-summary .monthly-total-card {
-  background: var(--m-grad) !important; border: 0 !important; border-radius: 32px !important; box-shadow: 0 24px 60px rgba(109,40,217,.42) !important;
-}
-body .welcome-auth-panel, body .welcome-auth-panel :is(h2,p,span,label), body .about-highlight, body .about-highlight *, body .contact-support-note, body .contact-support-note * { color: #fff !important; }
-body .welcome-auth-panel #authStatus { background: rgba(0,0,0,.22) !important; color: #fff !important; }
-body .welcome-auth-panel :is(button,a) { background: #fff !important; color: #4c1d95 !important; border-radius: 999px !important; }
 
 body .about-feature-card:nth-child(odd), body .contact-method-card:nth-child(odd) { border-top: 4px solid #8b5cf6 !important; }
 body .about-feature-card:nth-child(even), body .contact-method-card:nth-child(even) { border-top: 4px solid #06b6d4 !important; }
 body .welcome-button, body .about-primary-link, body .about-secondary-link { min-height: 54px; font-size: 1.05rem; }
 
 html body:not(#_), html[data-theme] body:not(#_) { background: var(--m-glow), var(--m-bg) !important; }
-html body:not(#_) :is(.welcome-button-primary,.about-primary-link) { background: var(--m-grad) !important; }
 
 /* About: summary card now stands alone below the top bar */
 body .about-highlight { margin-top: 24px; }
@@ -109,7 +99,6 @@ html body .category-list .category-item > span { flex: 1 1 0; min-width: 0; over
 
 /* Monthly budget */
 body #budgetSection { margin-bottom: 20px; }
-body #budgetForm button[type="submit"] { background: var(--m-grad) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; }
 body .monthly-summary .monthly-total-card.over-budget { background: linear-gradient(135deg, #b91c1c, #7f1d1d) !important; }
 body #budgetStatus { margin: 8px 0 0; font-size: .85rem; font-weight: 600; overflow-wrap: anywhere; }
 @media (max-width: 480px) {
