@@ -1032,7 +1032,7 @@
                 left: 12px;
                 z-index: 1000;
                 display: grid;
-                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-columns: repeat(4, minmax(0, 1fr));
                 padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
                 border: 1px solid rgba(148, 163, 184, 0.22);
                 border-bottom: 0;
@@ -1097,6 +1097,29 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="firebase-config.js"></script>
     <script src="js/pwa-install.js" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap">
+    <style>
+        /* Modern home page skin */
+        body.welcome-page { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: radial-gradient(60% 50% at 12% 8%, rgba(59,130,246,.28), transparent 70%), radial-gradient(50% 45% at 92% 22%, rgba(16,185,129,.22), transparent 70%), #0a0f1e !important; }
+        .welcome-page .welcome-shell { min-height: 100vh; display: flex; flex-direction: column; }
+        .welcome-page .welcome-nav { border: 1px solid rgba(148,163,184,.18); border-radius: 999px; padding: 10px 12px 10px 18px; background: rgba(15,23,42,.55); backdrop-filter: blur(18px); }
+        .welcome-page .welcome-nav-link, .welcome-page .welcome-theme-toggle { border-radius: 999px; }
+        .welcome-page .welcome-hero { flex: 1; align-items: center; gap: clamp(28px,5vw,72px); background: none; border: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+        .welcome-page .welcome-hero h1 { font-size: clamp(2.6rem,6vw,4.8rem); line-height: 1.04; letter-spacing: -.045em; font-weight: 800; }
+        .welcome-page .welcome-eyebrow { display: inline-block; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(96,165,250,.35); background: rgba(59,130,246,.12); text-transform: none; letter-spacing: 0; }
+        .welcome-page .welcome-button { border-radius: 999px; transition: transform .2s; }
+        .welcome-page .welcome-button:hover { transform: translateY(-2px); }
+        .welcome-page .welcome-button-primary { background: linear-gradient(120deg,#3b82f6,#10b981); border: 0; box-shadow: 0 12px 32px rgba(59,130,246,.35); }
+        .welcome-page .welcome-auth-panel { border-radius: 28px; padding: 32px; border: 1px solid rgba(148,163,184,.2); background: linear-gradient(160deg, rgba(30,41,59,.75), rgba(15,23,42,.6)); box-shadow: 0 30px 70px rgba(2,6,23,.35); backdrop-filter: blur(20px); }
+        .welcome-page .welcome-auth-button { border-radius: 14px; }
+        [data-theme="light"] body.welcome-page { background: radial-gradient(60% 50% at 12% 8%, rgba(59,130,246,.2), transparent 70%), radial-gradient(50% 45% at 92% 22%, rgba(16,185,129,.18), transparent 70%), #f6f8fc !important; }
+        [data-theme="light"] .welcome-page .welcome-nav, [data-theme="light"] .welcome-page .welcome-auth-panel { background: rgba(255,255,255,.78); border-color: #e2e8f0; box-shadow: 0 24px 60px rgba(15,23,42,.08); }
+        [data-theme="light"] .welcome-page .welcome-hero { background: none; }
+        @media (max-width: 560px) { .welcome-page .welcome-nav { border-radius: 24px; } .welcome-page .welcome-hero h1 { font-size: 2.5rem !important; } }
+        [data-theme="light"] .welcome-page .welcome-eyebrow { color: #1d4ed8; }
+        @media (prefers-reduced-motion: reduce) { .welcome-page .welcome-button { transition: none; } }
+    </style>
+    <link rel="stylesheet" href="modern.css?v=4">
 </head>
 <body class="welcome-page">
     <main class="welcome-shell">
@@ -1152,35 +1175,6 @@
             </aside>
         </section>
 
-        <section class="welcome-content-section" aria-labelledby="welcome-features-heading">
-            <div class="welcome-section-heading">
-                <p>Made for everyday use</p>
-                <h2 id="welcome-features-heading">A clear view of your spending.</h2>
-            </div>
-            <div class="welcome-feature-grid">
-                <article class="welcome-feature-card">
-                    <span class="welcome-feature-icon" aria-hidden="true">＋</span>
-                    <h3>Log expenses quickly</h3>
-                    <p>Record an amount, date, and category in a few simple steps.</p>
-                </article>
-                <article class="welcome-feature-card">
-                    <span class="welcome-feature-icon" aria-hidden="true">▦</span>
-                    <h3>Choose your categories</h3>
-                    <p>Create categories that reflect the way you actually spend.</p>
-                </article>
-                <article class="welcome-feature-card">
-                    <span class="welcome-feature-icon" aria-hidden="true">↗</span>
-                    <h3>Review each month</h3>
-                    <p>See your monthly total, category breakdown, and previous-month total.</p>
-                </article>
-                <article class="welcome-feature-card">
-                    <span class="welcome-feature-icon" aria-hidden="true">◐</span>
-                    <h3>Your choice of theme</h3>
-                    <p>Switch between light and dark appearance to suit your preference.</p>
-                </article>
-            </div>
-        </section>
-
         <footer class="welcome-footer">
             <span>ExpenseWise · A clearer view of everyday spending.</span>
             <nav class="welcome-footer-links" aria-label="Footer navigation">
@@ -1196,12 +1190,16 @@
             <span>Home</span>
         </a>
         <a href="ExpenseWise%20Main.html">
-            <span class="welcome-mobile-nav-icon" aria-hidden="true">▦</span>
-            <span>Dashboard</span>
+            <span class="welcome-mobile-nav-icon" aria-hidden="true">♙</span>
+            <span>Account</span>
         </a>
         <a href="about.html">
             <span class="welcome-mobile-nav-icon" aria-hidden="true">ⓘ</span>
             <span>About</span>
+        </a>
+        <a href="contact.html">
+            <span class="welcome-mobile-nav-icon" aria-hidden="true">✉</span>
+            <span>Contact</span>
         </a>
     </nav>
 

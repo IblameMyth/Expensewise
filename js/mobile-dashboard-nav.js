@@ -20,5 +20,6 @@
     navigation.querySelectorAll('button[data-mobile-tab]').forEach(tab => {
       tab.setAttribute('aria-pressed', String(tab === button));
     });
+    window.scrollTo(0, 0);
   });
 })();

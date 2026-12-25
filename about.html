@@ -734,6 +734,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="modern.css?v=4">
 </head>
 <body>
     <div class="about-shell">
@@ -847,5 +848,29 @@
             setTheme(localStorage.getItem('theme') || 'light');
         });
     </script>
+    <style>
+        @media (max-width: 480px) {
+            body { padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important; }
+            .mobile-app-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+    </style>
+    <nav class="mobile-app-nav" aria-label="Mobile navigation">
+        <a href="welcome.html">
+            <span class="mobile-app-nav-icon" aria-hidden="true">⌂</span>
+            <span>Home</span>
+        </a>
+        <a href="ExpenseWise%20Main.html">
+            <span class="mobile-app-nav-icon" aria-hidden="true">♙</span>
+            <span>Account</span>
+        </a>
+        <a href="about.html" aria-current="page">
+            <span class="mobile-app-nav-icon" aria-hidden="true">ⓘ</span>
+            <span>About</span>
+        </a>
+        <a href="contact.html">
+            <span class="mobile-app-nav-icon" aria-hidden="true">✉</span>
+            <span>Contact</span>
+        </a>
+    </nav>
 </body>
 </html>
