@@ -1,4 +1,4 @@
-const CACHE_NAME = 'expensewise-shell-v4';
+const CACHE_NAME = 'expensewise-shell-v8';
 const APP_SHELL = '/ExpenseWise%20Main.html';
 const SHELL_FILES = [
   APP_SHELL,
@@ -6,7 +6,7 @@ const SHELL_FILES = [
   '/manifest.webmanifest',
   '/styles.css',
   '/expense_manager.css',
-  '/modern.css?v=4',
+  '/modern.css?v=8',
   '/firebase-config.js',
   '/js/database-service.js',
   '/js/app-service.js',

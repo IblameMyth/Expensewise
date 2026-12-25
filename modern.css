@@ -87,3 +87,37 @@ body .welcome-button, body .about-primary-link, body .about-secondary-link { min
 
 html body:not(#_), html[data-theme] body:not(#_) { background: var(--m-glow), var(--m-bg) !important; }
 html body:not(#_) :is(.welcome-button-primary,.about-primary-link) { background: var(--m-grad) !important; }
+
+/* About: summary card now stands alone below the top bar */
+body .about-highlight { margin-top: 24px; }
+
+/* Total expenses card: don't stretch to the category column's height */
+body .monthly-summary-overview { align-items: start; }
+body .monthly-summary .monthly-total-card { min-height: 0; border-radius: 20px !important; }
+
+/* Category rows: name gets the space, Remove button stays compact */
+body .category-item > span { flex: 1; min-width: 0; overflow-wrap: break-word; }
+body .category-item > .remove-category { flex: 0 0 auto; width: auto; padding: 8px 14px; }
+
+/* One continuous page background on every page, in both themes */
+html:not(#_):not(#__) { background: var(--m-glow), var(--m-bg) !important; background-attachment: fixed !important; min-height: 100%; }
+html:not(#_):not(#__) body:not(#_) { background: transparent !important; }
+
+/* styles.css forces every button to 100% on phones; keep Remove compact */
+html body .category-list .category-item > button.remove-category { width: auto !important; flex: 0 0 auto; margin: 0; }
+html body .category-list .category-item > span { flex: 1 1 0; min-width: 0; overflow-wrap: break-word; word-break: normal; }
+
+/* Monthly budget */
+body #budgetSection { margin-bottom: 20px; }
+body #budgetForm button[type="submit"] { background: var(--m-grad) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; }
+body .monthly-summary .monthly-total-card.over-budget { background: linear-gradient(135deg, #b91c1c, #7f1d1d) !important; }
+body #budgetStatus { margin: 8px 0 0; font-size: .85rem; font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  html body nav.mobile-app-nav { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  html body nav.mobile-app-nav > a, html body nav.mobile-app-nav > button { font-size: .6rem !important; }
+}
+@media (max-width: 768px) {
+  #main-content:not([data-mobile-tab="budget"]) > #budgetSection { display: none !important; }
+  #main-content[data-mobile-tab="budget"] > :not(.dashboard-page-heading, #budgetSection) { display: none !important; }
+  #main-content[data-mobile-tab="budget"] .dashboard-page-actions { display: none; }
+}

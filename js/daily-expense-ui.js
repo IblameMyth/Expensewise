@@ -84,12 +84,43 @@ async function refreshExpenseCategories(loadedCategories) {
   return categories;
 }
 
+let currentBudget = 0;
+let shownMonthTotal = 0;
+
+function showBudgetMessage(message, isError) {
+  showCategoryMessage(message, isError, 'budgetMessage');
+}
+
+function renderBudgetStatus() {
+  const status = document.getElementById('budgetStatus');
+  const card = document.querySelector('.monthly-total-card');
+  const difference = Math.round((currentBudget - shownMonthTotal) * 100) / 100;
+  const over = currentBudget > 0 && difference < 0;
+  status.hidden = currentBudget <= 0;
+  status.textContent = over
+    ? `Over budget by ₹${(-difference).toFixed(2)}`
+    : `₹${difference.toFixed(2)} left of ₹${currentBudget.toFixed(2)}`;
+  card.classList.toggle('over-budget', over);
+}
+
+async function refreshBudget() {
+  try {
+    currentBudget = await window.DailyExpenseService.getBudget();
+    document.getElementById('budgetAmount').value = currentBudget || '';
+    renderBudgetStatus();
+  } catch (error) {
+    showBudgetMessage(getDailyExpenseErrorMessage(error, 'Unable to load your budget.'), true);
+  }
+}
+
 async function refreshMonthlyExpenses(month, loadedExpenses) {
   const expenses = (loadedExpenses || await window.DailyExpenseService.getExpenses())
     .filter(expense => /^\d{4}-\d{2}$/.test(month) && expense.date.startsWith(month))
     .sort((a, b) => b.date.localeCompare(a.date));
   const total = expenses.reduce((sum, expense) => sum + Number(expense.amount), 0);
   document.getElementById('monthExpenseTotal').textContent = total.toFixed(2);
+  shownMonthTotal = total;
+  renderBudgetStatus();
 
   const categoryTotals = new Map();
   expenses.forEach(expense => {
@@ -211,6 +242,29 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  const budgetForm = document.getElementById('budgetForm');
+  budgetForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const submitButton = budgetForm.querySelector('button[type="submit"]');
+    const value = document.getElementById('budgetAmount').value;
+    submitButton.disabled = true;
+    showBudgetMessage('Saving budget...', false);
+    try {
+      if (!await accountReadyPromise) {
+        showBudgetMessage(initializationErrorMessage, true);
+        return;
+      }
+      await initialDataPromise;
+      currentBudget = await window.DailyExpenseService.saveBudget(Number(value));
+      renderBudgetStatus();
+      showBudgetMessage(currentBudget ? 'Budget saved.' : 'Budget removed.', false);
+    } catch (error) {
+      showBudgetMessage(getDailyExpenseErrorMessage(error, 'Could not save your budget.'), true);
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
 
   const categoryForm = document.getElementById('categoryForm');
   if (categoryForm) {
@@ -359,7 +413,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const expenseVersion = expenseMutationVersion;
       const [categories, expenses] = await Promise.all([
         window.DailyExpenseService.getCategories(),
-        window.DailyExpenseService.getExpenses()
+        window.DailyExpenseService.getExpenses(),
+        refreshBudget()
       ]);
       if (categoryVersion === categoryMutationVersion) {
         await refreshExpenseCategories(categories);
@@ -399,6 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.DailyExpenseService.getCategories(),
         window.DailyExpenseService.getExpenses()
       ]);
+      await refreshBudget();
       await refreshExpenseCategories(categories);
       await refreshMonthlyExpenses(monthInput.value, expenses);
       await refreshCompletedMonthSummary(expenses);

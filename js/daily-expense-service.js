@@ -199,6 +199,34 @@ window.DailyExpenseService = {
     return expenses;
   },
 
+  getBudgetDocument(firestore, userId) {
+    return firestore.collection('users').doc(userId).collection('settings').doc('budget');
+  },
+
+  // One monthly budget, applied to every month. 0 means no budget.
+  async getBudget() {
+    const { userId, firestore } = this.getStorageContext();
+    const value = firestore
+      ? (await this.getBudgetDocument(firestore, userId).get()).data()?.monthlyAmount
+      : localStorage.getItem(`monthlyBudget_${userId}`);
+    return Number(value) > 0 ? Number(value) : 0;
+  },
+
+  async saveBudget(amount) {
+    if (!Number.isFinite(amount) || amount < 0) throw new Error('Enter a valid budget amount.');
+    const { userId, firestore } = this.getStorageContext();
+    if (firestore) {
+      const document = this.getBudgetDocument(firestore, userId);
+      if (amount > 0) await document.set({ monthlyAmount: amount });
+      else await document.delete();
+    } else if (amount > 0) {
+      localStorage.setItem(`monthlyBudget_${userId}`, String(amount));
+    } else {
+      localStorage.removeItem(`monthlyBudget_${userId}`);
+    }
+    return amount;
+  },
+
   async clearMonth(month) {
     if (!/^\d{4}-\d{2}$/.test(month)) {
       throw new Error('Select a valid month to clear.');
@@ -232,13 +260,15 @@ window.DailyExpenseService = {
       const expenses = this.getExpenseCollection(firestore, userId);
       await Promise.all([
         this.deleteInBatches(categories, firestore),
-        this.deleteInBatches(expenses, firestore)
+        this.deleteInBatches(expenses, firestore),
+        this.saveBudget(0).catch(error => console.warn('Unable to clear the budget:', error))
       ]);
       return true;
     }
 
     localStorage.removeItem(this.getLocalCategoriesKey(userId));
     localStorage.removeItem(this.getLocalExpensesKey(userId));
+    localStorage.removeItem(`monthlyBudget_${userId}`);
     return true;
   }
 };

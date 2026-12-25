@@ -6,7 +6,8 @@
     overview: 'Daily expenses',
     add: 'Add expense',
     history: 'Expense history',
-    categories: 'Manage categories'
+    categories: 'Manage categories',
+    budget: 'Monthly budget'
   };
 
   if (!main || !navigation) return;

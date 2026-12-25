@@ -54,7 +54,7 @@
       }
     });
   </script>
-    <link rel="stylesheet" href="modern.css?v=4">
+    <link rel="stylesheet" href="modern.css?v=8">
 </head>
 
 <body class="expense-dashboard">
@@ -163,6 +163,17 @@
       </div>
     </section>
 
+    <section id="budgetSection" class="daily-budget-pane">
+      <h3>Monthly Budget</h3>
+      <p class="section-description">Applies to every month. Save it empty to remove it.</p>
+      <form id="budgetForm" class="category-form">
+        <label for="budgetAmount" class="visually-hidden">Monthly budget (₹)</label>
+        <input id="budgetAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Budget amount (₹)" />
+        <button type="submit" class="btn">Set Budget</button>
+      </form>
+      <p id="budgetMessage" role="status"></p>
+    </section>
+
     <section class="daily-budget-pane monthly-summary">
       <div class="monthly-summary-header">
         <div>
@@ -178,6 +189,7 @@
         <div class="monthly-total-card">
           <span class="summary-label">Total expenses</span>
           <p class="month-total"><strong>₹<span id="monthExpenseTotal">0.00</span></strong></p>
+          <p id="budgetStatus" role="status" hidden></p>
         </div>
         <div class="category-summary">
           <span class="summary-label">By category</span>
@@ -231,6 +243,10 @@
     <button type="button" data-mobile-tab="add" aria-pressed="false">
       <span class="mobile-app-nav-icon" aria-hidden="true">＋</span>
       <span>Add</span>
+    </button>
+    <button type="button" data-mobile-tab="budget" aria-pressed="false">
+      <span class="mobile-app-nav-icon" aria-hidden="true">₹</span>
+      <span>Budget</span>
     </button>
     <button type="button" data-mobile-tab="categories" aria-pressed="false">
       <span class="mobile-app-nav-icon" aria-hidden="true">⊞</span>
