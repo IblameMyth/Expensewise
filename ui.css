@@ -123,3 +123,14 @@ html body.expense-dashboard .header-buttons>[hidden]{display:none!important}
 html body nav.mobile-app-nav{left:8px!important;right:8px!important;width:auto!important;box-sizing:border-box!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;padding:5px!important;gap:2px!important;border-radius:22px!important}
 html body nav.mobile-app-nav>:is(a,button){min-width:0!important;width:100%!important;min-height:52px!important;margin:0!important;padding:5px 0!important;justify-content:center!important;font-size:clamp(.5rem,2.6vw,.65rem)!important;line-height:1.15!important;letter-spacing:-.01em;border-radius:16px!important;transform:none!important}
 }
+
+/* mobile welcome header: one compact row */
+@media(max-width:700px){
+html body .welcome-page .welcome-nav,html body.welcome-page .welcome-nav{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:8px 10px!important}
+html body.welcome-page .welcome-brand{flex:none!important;width:auto!important;margin:0!important;gap:6px!important;font-size:1rem!important}
+html body.welcome-page .welcome-brand img{width:30px!important;height:30px!important}
+html body.welcome-page .welcome-nav-actions{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-end!important;gap:6px!important;width:auto!important;min-width:0!important;margin:0 0 0 auto!important}
+html body.welcome-page .welcome-nav-actions>*{flex:none!important;width:auto!important;min-height:38px!important;height:38px!important;margin:0!important;padding:0 12px!important;font-size:.8rem!important;white-space:nowrap}
+html body.welcome-page .welcome-nav-actions>.welcome-theme-toggle{width:38px!important;padding:0!important}
+}
+@media(max-width:350px){html body.welcome-page .welcome-brand span{display:none}}
