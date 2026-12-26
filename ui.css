@@ -107,3 +107,19 @@ html body .welcome-hero h1 .ui-word:nth-last-child(-n+4){background:linear-gradi
 @keyframes ui-hue{to{background-position:-200% 0}}
 @media(min-width:900px){html body .welcome-auth-panel{right:48px}}
 
+
+/* mobile header + bottom nav fix */
+@media(max-width:700px){
+html,body{overflow-x:clip;max-width:100%}
+html body.expense-dashboard header{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;box-sizing:border-box!important;width:calc(100% - 20px)!important;margin-inline:auto!important;padding:8px!important}
+html body.expense-dashboard .header-center{flex:1 1 0!important;width:auto!important;min-width:0!important;margin:0!important;padding:4px 10px!important;gap:8px!important;justify-content:center!important;box-sizing:border-box!important}
+html body.expense-dashboard .header-center img{width:30px!important;height:30px!important;flex:none}
+html body.expense-dashboard header h1{font-size:clamp(1rem,5vw,1.3rem)!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.expense-dashboard .header-buttons{display:flex!important;flex:none!important;flex-wrap:nowrap!important;width:auto!important;gap:6px!important;margin:0!important}
+html body.expense-dashboard .header-buttons>:is(.theme-toggle,.install-app-button){flex:none!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+html body.expense-dashboard .header-buttons>[hidden]{display:none!important}
+}
+@media(max-width:480px){
+html body nav.mobile-app-nav{left:8px!important;right:8px!important;width:auto!important;box-sizing:border-box!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;padding:5px!important;gap:2px!important;border-radius:22px!important}
+html body nav.mobile-app-nav>:is(a,button){min-width:0!important;width:100%!important;min-height:52px!important;margin:0!important;padding:5px 0!important;justify-content:center!important;font-size:clamp(.5rem,2.6vw,.65rem)!important;line-height:1.15!important;letter-spacing:-.01em;border-radius:16px!important;transform:none!important}
+}

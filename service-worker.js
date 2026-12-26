@@ -1,4 +1,4 @@
-const CACHE_NAME = 'expensewise-shell-v21';
+const CACHE_NAME = 'expensewise-shell-v22';
 const APP_SHELL = '/ExpenseWise%20Main.html';
 const SHELL_FILES = [
   APP_SHELL,
